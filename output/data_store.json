@@ -1,0 +1,21 @@
+{
+  "deterministic_values": {
+    "Real Transaction Matrix": {
+      "CLIENT_ACHRONIMOUS": "Donnering",
+      "CLIENT_NAME": "Donnering",
+      "FINANCIAL_YEAR_ANALYSIS": "2024",
+      "CLIENT_FINANCIAL_YEAR": "2024",
+      "CLIENT_GROUP_NAME": "Company name: Nordrive Mobility Solutions GmbH",
+      "CLIENT_ADDRESS": "Address of company: Hafenstraße 12, 20457 Hamburg, Germany",
+      "YEAR_OF_INCORPORATION": "2012"
+    }
+  },
+  "ai_summaries": {
+    "Real Transaction Matrix": {
+      "LOCAL_MANAGEMENT_STRUCTURE": "The Company’s management structure comprises a two-tier governance framework. Dummy Müller serves as Chief Executive Officer and reports to Dummy Hao, Chairman of the Supervisory Board, and Dummy Qiu, Deputy Chairman of the Supervisory Board (China). The Chief Financial Officer, Dummy Silva, reports directly to the Chief Executive Officer, with the executive management team based in Germany.",
+      "BUSINESS_DESCRIPTION": "Donnering, incorporated in 2012, operates as a distributor and service provider of electric drivetrain components and integrated mobility solutions, focusing on the European market. The company’s core business comprises the distribution of electric powertrain systems and related components, complemented by after-sales support services such as technical assistance and maintenance. Through this approach, Donnering targets customers across Europe seeking reliable electric mobility technologies and ongoing operational support.",
+      "LOCAL_BUSINESS_STRATEGY": "The company’s local business strategy centers on the distribution and after-sales support of electric drivetrain components and mobility solutions throughout Europe, ensuring efficient market coverage and reliable customer service."
+    }
+  },
+  "metadata": {}
+}
