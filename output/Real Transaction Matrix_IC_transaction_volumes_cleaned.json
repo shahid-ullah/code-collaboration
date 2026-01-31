@@ -1,0 +1,2435 @@
+{
+  "Appendix_A": "Intercompany transaction volumes",
+  "comment_on_this_table": "@Donnering: Will be filled by TPM after reconciliation and finalization of DWDE TP Matrix",
+  "transactions": [
+    {
+      "Transaction type": "A1",
+      "Transaction description": "Contract Manufacturing",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 290482264.4975582,
+      "Transaction volume\n[EUR]": 290482264.4975582,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#8_3.100.A1.CM_DWHU_DWDE_2016",
+        "Name of Contract": "#8_3.100.A1.CM",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "A1",
+      "Transaction description": "Contract Manufacturing",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 254002723.18181735,
+      "Transaction volume\n[EUR]": 254002723.18181735,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#27_4.100.A1.CM_DWES_DWDE_2016",
+          "Name of Contract": "#27_4.100.A1.CM",
+          "Entity 1": "DWES",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2016"
+        },
+        {
+          "Contract": "#208_4.100.A1.CM.Amend_DWES_DWDE_2017",
+          "Name of Contract": "#208_4.100.A1.CM.Amend",
+          "Entity 1": "DWES",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2017"
+        }
+      ]
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Risk Distribution",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWFR",
+      "Receiver country": "France",
+      "Transaction volume\n[local currency]": 88392357.05353995,
+      "Transaction volume\n[EUR]": 88392357.05353995,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#96_13.100.B1.LRD_DWFR_DWDE_2016",
+          "Name of Contract": "#96_13.100.B1.LRD",
+          "Entity 1": "DWFR",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2016"
+        },
+        {
+          "Contract": "#178_13.100.B1.LRD.Amend_DWFR_DWDE_2019",
+          "Name of Contract": "#178_13.100.B1.LRD.Amend",
+          "Entity 1": "DWFR",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2019"
+        }
+      ]
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Risk Distribution",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIT",
+      "Receiver country": "Italy",
+      "Transaction volume\n[local currency]": 45448593.35228345,
+      "Transaction volume\n[EUR]": 45448593.35228345,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#95_12.100.B1.LRD_DWIT_DWDE_2016",
+        "Name of Contract": "#95_12.100.B1.LRD",
+        "Entity 1": "DWIT",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "F2",
+      "Transaction description": "Copper Allocation",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWES",
+      "Receiver country": "Spain",
+      "Transaction volume\n[local currency]": 27686864.2,
+      "Transaction volume\n[EUR]": 27686864.2,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#257_100.4.F2.CCA_DWDE_DWES_2022",
+        "Name of Contract": "#257_100.4.F2.CCA",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2022"
+      }
+    },
+    {
+      "Transaction type": "F2",
+      "Transaction description": "Copper Allocation",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWHU",
+      "Receiver country": "Hungary",
+      "Transaction volume\n[local currency]": 27482817.84,
+      "Transaction volume\n[EUR]": 27482817.84,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#258_100.3.F2.CCA_DWDE_DWHU_2022",
+        "Name of Contract": "#258_100.3.F2.CCA",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWHU",
+        "Year of Contract": "2022"
+      }
+    },
+    {
+      "Transaction type": "C1",
+      "Transaction description": "Technology License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 18062530.53499449,
+      "Transaction volume\n[EUR]": 18062530.53499449,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#123_100.6.C1.TECH_DWDE_DWCS_2018",
+          "Name of Contract": "#123_100.6.C1.TECH",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCS",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#126_100.7.C1.TECH_DWDE_DWCC_2018",
+          "Name of Contract": "#126_100.7.C1.TECH",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCC",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#171_100.7.C1.TECH.Amend_DWDE_DWCC_2019",
+          "Name of Contract": "#171_100.7.C1.TECH.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCC",
+          "Year of Contract": "2019"
+        },
+        {
+          "Contract": "#172_100.6.C1.TECH.Amend_DWDE_DWCS_2019",
+          "Name of Contract": "#172_100.6.C1.TECH.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCS",
+          "Year of Contract": "2019"
+        }
+      ]
+    },
+    {
+      "Transaction type": "C1",
+      "Transaction description": "Technology License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 16817566.890000004,
+      "Transaction volume\n[EUR]": 16817566.890000004,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#133_100.10.C1.TECH_DWDE_DWUS_2018",
+        "Name of Contract": "#133_100.10.C1.TECH",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 12314899.561889762,
+      "Transaction volume\n[EUR]": 12314899.561889762,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#8_3.100.A1.CM_DWHU_DWDE_2016",
+        "Name of Contract": "#8_3.100.A1.CM",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "C2",
+      "Transaction description": "Trademark License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 11719994.34021725,
+      "Transaction volume\n[EUR]": 11719994.34021725,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#122_100.6.C2.TRADE_DWDE_DWCS_2018",
+          "Name of Contract": "#122_100.6.C2.TRADE",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCS",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#125_100.7.C2.TRADE_DWDE_DWCC_2018",
+          "Name of Contract": "#125_100.7.C2.TRADE",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCC",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#173_100.6.C2.TRADE.Amend_DWDE_DWCS_2019",
+          "Name of Contract": "#173_100.6.C2.TRADE.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCS",
+          "Year of Contract": "2019"
+        },
+        {
+          "Contract": "#174_100.7.C2.TRADE.Amend_DWDE_DWCC_2019",
+          "Name of Contract": "#174_100.7.C2.TRADE.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCC",
+          "Year of Contract": "2019"
+        }
+      ]
+    },
+    {
+      "Transaction type": "C2",
+      "Transaction description": "Trademark License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 9696310.9,
+      "Transaction volume\n[EUR]": 9696310.9,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#132_100.10.C2.TRADE_DWDE_DWUS_2018",
+          "Name of Contract": "#132_100.10.C2.TRADE",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWUS",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#175_100.10.C2.TRADE.Amend_DWDE_DWUS_2019",
+          "Name of Contract": "#175_100.10.C2.TRADE.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWUS",
+          "Year of Contract": "2019"
+        }
+      ]
+    },
+    {
+      "Transaction type": "D1",
+      "Transaction description": "Contract Research & Development",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 8988631.379999992,
+      "Transaction volume\n[EUR]": 8988631.379999992,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#7_3.100.D1.CT R&D_DWHU_DWDE_2020",
+        "Name of Contract": "#7_3.100.D1.CT R&D",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      }
+    },
+    {
+      "Transaction type": "D9",
+      "Transaction description": "Business Support Services",
+      "IC Provider": "DWPT",
+      "Provider country": "Portugal",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 7981145.57000001,
+      "Transaction volume\n[EUR]": 7981145.57000001,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#117_5.100.D9.BSS_DWPT_DWDE_2018",
+        "Name of Contract": "#117_5.100.D9.BSS",
+        "Entity 1": "DWPT",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 7891987.1814049585,
+      "Transaction volume\n[EUR]": 7891987.1814049585,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#27_4.100.A1.CM_DWES_DWDE_2016",
+          "Name of Contract": "#27_4.100.A1.CM",
+          "Entity 1": "DWES",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2016"
+        },
+        {
+          "Contract": "#208_4.100.A1.CM.Amend_DWES_DWDE_2017",
+          "Name of Contract": "#208_4.100.A1.CM.Amend",
+          "Entity 1": "DWES",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2017"
+        }
+      ]
+    },
+    {
+      "Transaction type": "C1",
+      "Transaction description": "Technology License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 6303587.75,
+      "Transaction volume\n[EUR]": 6303587.75,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#129_100.8.C1.TECH_DWDE_DWIN_2018",
+          "Name of Contract": "#129_100.8.C1.TECH",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWIN",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#209_100.8.C1.TECH.Amend_DWDE_DWIN",
+          "Name of Contract": "#209_100.8.C1.TECH.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWIN",
+          "Year of Contract": ""
+        }
+      ]
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 6046832.5,
+      "Transaction volume\n[EUR]": 6046832.5,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#316_100.10.E1.CP_DWDE_DWUS_2023",
+        "Name of Contract": "#316_100.10.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "C2",
+      "Transaction description": "Trademark License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 5908195.739999999,
+      "Transaction volume\n[EUR]": 5908195.739999999,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#128_100.8.C2.TRADE_DWDE_DWIN_2018",
+          "Name of Contract": "#128_100.8.C2.TRADE",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWIN",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#232_100.8.C2.TRADE.Amend_DWDE_DWIN",
+          "Name of Contract": "#232_100.8.C2.TRADE.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWIN",
+          "Year of Contract": ""
+        }
+      ]
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Risk Distribution",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 5374067.639999999,
+      "Transaction volume\n[EUR]": 5374067.639999999,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#91_10.100.B1.LRD_DWUS_DWDE_2016",
+        "Name of Contract": "#91_10.100.B1.LRD",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "A1",
+      "Transaction description": "Contract Manufacturing",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 5297308.85,
+      "Transaction volume\n[EUR]": 5297308.85,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#44_6.100.A1.CM_DWCS_DWDE_2016",
+        "Name of Contract": "#44_6.100.A1.CM",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "D2",
+      "Transaction description": "Application Engineering Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 4324487.1865628,
+      "Transaction volume\n[EUR]": 4324487.1865628,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#191_100.10.D2.A&ES_DWDE_DWUS_2020",
+        "Name of Contract": "#191_100.10.D2.A&ES",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2020"
+      }
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 4116464.0700000003,
+      "Transaction volume\n[EUR]": 4116464.0700000003,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#92_100.10.A2.CS_DWDE_DWUS_2016",
+        "Name of Contract": "#92_100.10.A2.CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "D1",
+      "Transaction description": "Contract Research & Development",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 4056812.730000002,
+      "Transaction volume\n[EUR]": 4056812.730000002,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#185_6.100.D1.CT R&D_DWCS_DWDE_2020",
+        "Name of Contract": "#185_6.100.D1.CT R&D",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      }
+    },
+    {
+      "Transaction type": "A1",
+      "Transaction description": "Contract Manufacturing",
+      "IC Provider": "DWIN",
+      "Provider country": "India",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 3823035.7800000007,
+      "Transaction volume\n[EUR]": 3823035.7800000007,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#104_8.100.A1.CM_DWIN_DWDE_2017",
+        "Name of Contract": "#104_8.100.A1.CM",
+        "Entity 1": "DWIN",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2017"
+      }
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 3515191.06,
+      "Transaction volume\n[EUR]": 3515191.06,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#87_100.6.A2.CS_DWDE_DWCS_2016",
+        "Name of Contract": "#87_100.6.A2.CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWHU",
+      "Receiver country": "Hungary",
+      "Transaction volume\n[local currency]": 3375952.9000000004,
+      "Transaction volume\n[EUR]": 3375952.9000000004,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#121_100.6.D10.ITS_DWDE_DWCS_2018",
+          "Name of Contract": "#121_100.6.D10.ITS",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCS",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#124_100.7.D10.ITS_DWDE_DWCC_2018",
+          "Name of Contract": "#124_100.7.D10.ITS",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCC",
+          "Year of Contract": "2018"
+        }
+      ]
+    },
+    {
+      "Transaction type": "C1",
+      "Transaction description": "Technology License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWBR",
+      "Receiver country": "Brazil",
+      "Transaction volume\n[local currency]": 3214801.85,
+      "Transaction volume\n[EUR]": 3214801.85,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#112_100.9.C1.TECH_DWDE_DWBR_2010",
+          "Name of Contract": "#112_100.9.C1.TECH",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWBR",
+          "Year of Contract": "2010"
+        },
+        {
+          "Contract": "#176_100.9.C1.TECH.Amend_DWDE_DWBR_2017",
+          "Name of Contract": "#176_100.9.C1.TECH.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWBR",
+          "Year of Contract": "2017"
+        },
+        {
+          "Contract": "#177_100.9.C1.TECH.Amend_DWDE_DWBR_2017",
+          "Name of Contract": "#177_100.9.C1.TECH.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWBR",
+          "Year of Contract": "2017"
+        },
+        {
+          "Contract": "#263_100.9.C1.TECH_Donnering-DE_Donnering-BR_Side Letter_2022",
+          "Name of Contract": "#263_100.9.C1.TECH",
+          "Entity 1": "Donnering-DE",
+          "Entity 2": "Donnering-BR",
+          "Year of Contract": "Side Letter"
+        }
+      ]
+    },
+    {
+      "Transaction type": "E2",
+      "Transaction description": "Intercompany Loan",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 2944079.86,
+      "Transaction volume\n[EUR]": 2944079.86,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#220_6.100.E2.LOANS_DWCS_DWDE_2020",
+          "Name of Contract": "#220_6.100.E2.LOANS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        },
+        {
+          "Contract": "#221_6.100.E2.LOANS_DWCS_DWDE_2020",
+          "Name of Contract": "#221_6.100.E2.LOANS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        },
+        {
+          "Contract": "#222_6.100.E2.LOANS_DWCS_DWDE_2020",
+          "Name of Contract": "#222_6.100.E2.LOANS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        },
+        {
+          "Contract": "#223_6.100.E2.LOANS_DWCS_DWDE_2020",
+          "Name of Contract": "#223_6.100.E2.LOANS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        },
+        {
+          "Contract": "#227_6.100.E2.LOANS_DWCS_DWDE_2021",
+          "Name of Contract": "#227_6.100.E2.LOANS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2021"
+        },
+        {
+          "Contract": "#267_6.100.E2.LOANS_DWCS_DWDE_2021",
+          "Name of Contract": "#267_6.100.E2.LOANS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2021"
+        },
+        {
+          "Contract": "#340_6.100.E2.LOANS_DWCS_DWDE_2024",
+          "Name of Contract": "#340_6.100.E2.LOANS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2024"
+        }
+      ]
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 2620066.259999999,
+      "Transaction volume\n[EUR]": 2620066.259999999,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#121_100.6.D10.ITS_DWDE_DWCS_2018",
+          "Name of Contract": "#121_100.6.D10.ITS",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCS",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#186_100.6.D10.ITS.Amend_DWDE_DWCS_2020",
+          "Name of Contract": "#186_100.6.D10.ITS.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWCS",
+          "Year of Contract": "2020"
+        }
+      ]
+    },
+    {
+      "Transaction type": "C2",
+      "Transaction description": "Trademark License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWBR",
+      "Receiver country": "Brazil",
+      "Transaction volume\n[local currency]": 2532582.85,
+      "Transaction volume\n[EUR]": 2532582.85,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#265_100.9.C2.TRADE_DWDE_DWBR_2021",
+          "Name of Contract": "#265_100.9.C2.TRADE",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWBR",
+          "Year of Contract": "2021"
+        },
+        {
+          "Contract": "#266_100.9.C2.TRADE_Donnering-DE_Donnering-BR_Side Letter_2022",
+          "Name of Contract": "#266_100.9.C2.TRADE",
+          "Entity 1": "Donnering-DE",
+          "Entity 2": "Donnering-BR",
+          "Year of Contract": "Side Letter"
+        }
+      ]
+    },
+    {
+      "Transaction type": "D1",
+      "Transaction description": "Contract Research & Development",
+      "IC Provider": "DWIN",
+      "Provider country": "India",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 2231198.7700000005,
+      "Transaction volume\n[EUR]": 2231198.7700000005,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#179_8.100.D1.CT R&D_DWIN_DWDE_2020",
+        "Name of Contract": "#179_8.100.D1.CT R&D",
+        "Entity 1": "DWIN",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      }
+    },
+    {
+      "Transaction type": "D1",
+      "Transaction description": "Contract Research & Development",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 2152217.2100000004,
+      "Transaction volume\n[EUR]": 2152217.2100000004,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#211_4.100.D1.CT R&D_DWES_DWDE_2020",
+        "Name of Contract": "#211_4.100.D1.CT R&D",
+        "Entity 1": "DWES",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 2124018.91,
+      "Transaction volume\n[EUR]": 2124018.91,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#127_100.8.D10.ITS_DWDE_DWIN_2018",
+        "Name of Contract": "#127_100.8.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "A1",
+      "Transaction description": "Contract Manufacturing",
+      "IC Provider": "SES",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 1802240,
+      "Transaction volume\n[EUR]": 1802240,
+      "Comment": "Sale of finished goods (starter, alternator, BRM, motors)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 1646846.5400000005,
+      "Transaction volume\n[EUR]": 1646846.5400000005,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#155_100.10.D10.ITS_DWDE_DWUS_2019",
+          "Name of Contract": "#155_100.10.D10.ITS",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWUS",
+          "Year of Contract": "2019"
+        },
+        {
+          "Contract": "#253_100.10.D10.ITS.Amend_DWDE_DWUS_2021",
+          "Name of Contract": "#253_100.10.D10.ITS.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWUS",
+          "Year of Contract": "2021"
+        }
+      ]
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWES",
+      "Receiver country": "Spain",
+      "Transaction volume\n[local currency]": 1441792,
+      "Transaction volume\n[EUR]": 1441792,
+      "Comment": "Sale of EL controler (Maserati business)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Risk Distribution",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWJP",
+      "Receiver country": "Japan",
+      "Transaction volume\n[local currency]": 1328271.55,
+      "Transaction volume\n[EUR]": 1328271.55,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#142_14.100.B1.LRD_DWJP_DWDE_2018",
+        "Name of Contract": "#142_14.100.B1.LRD",
+        "Entity 1": "DWJP",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWES",
+      "Receiver country": "Spain",
+      "Transaction volume\n[local currency]": 1307745.29,
+      "Transaction volume\n[EUR]": 1307745.29,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#119_100.4.D10.ITS_DWDE_DWES_2018",
+        "Name of Contract": "#119_100.4.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "SES",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 1287731.4700000002,
+      "Transaction volume\n[EUR]": 1287731.4700000002,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#274_100.200.D10.ITS_DWDE_SES_2022",
+          "Name of Contract": "#274_100.200.D10.ITS",
+          "Entity 1": "DWDE",
+          "Entity 2": "SES",
+          "Year of Contract": "2022"
+        },
+        {
+          "Contract": "#275_100.200.D10.ITS_DWDE_SES_2022",
+          "Name of Contract": "#275_100.200.D10.ITS",
+          "Entity 1": "DWDE",
+          "Entity 2": "SES",
+          "Year of Contract": "2022"
+        }
+      ]
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWES",
+      "Receiver country": "Spain",
+      "Transaction volume\n[local currency]": 1203029.1500000001,
+      "Transaction volume\n[EUR]": 1203029.1500000001,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#106_100.4.D3.PUR_DWDE_DWES_2017",
+        "Name of Contract": "#106_100.4.D3.PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2017"
+      }
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Sales Support",
+      "IC Provider": "DWJP",
+      "Provider country": "Japan",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 1119930.9699999997,
+      "Transaction volume\n[EUR]": 1119930.9699999997,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#97_14.100.D7.LSS_DWJP_DWDE_2017",
+        "Name of Contract": "#97_14.100.D7.LSS",
+        "Entity 1": "DWJP",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2017"
+      }
+    },
+    {
+      "Transaction type": "D1",
+      "Transaction description": "Contract Research & Development",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "SES",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 1009338.02,
+      "Transaction volume\n[EUR]": 1009338.02,
+      "Comment": "New (contract attached)",
+      "Contract": {
+        "Contract": "#327_100.200.D1.CT RD_DWDE_SES_2024",
+        "Name of Contract": "#327_100.200.D1.CT RD",
+        "Entity 1": "DWDE",
+        "Entity 2": "SES",
+        "Year of Contract": "2024"
+      }
+    },
+    {
+      "Transaction type": "A1",
+      "Transaction description": "Contract Manufacturing",
+      "IC Provider": "DWUS",
+      "Provider country": "United States ",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 901461.0100000002,
+      "Transaction volume\n[EUR]": 901461.0100000002,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#79_10.100.A1.CM_DWUS_DWDE_2016",
+        "Name of Contract": "#79_10.100.A1.CM",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWES",
+      "Receiver country": "Spain",
+      "Transaction volume\n[local currency]": 899431.1299999999,
+      "Transaction volume\n[EUR]": 899431.1299999999,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#151_100.4.G2.ADP_DWDE_DWES_2019",
+        "Name of Contract": "#151_100.4.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWBR",
+      "Receiver country": "Brazil",
+      "Transaction volume\n[local currency]": 847329.6800000002,
+      "Transaction volume\n[EUR]": 847329.6800000002,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#130_100.9.D10.ITS_DWDE_DWBR_2018",
+          "Name of Contract": "#130_100.9.D10.ITS",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWBR",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#262_100.9.D10.ITS_Donnering-DE_Donnering-BR_Side Letter_2022",
+          "Name of Contract": "#262_100.9.D10.ITS",
+          "Entity 1": "Donnering-DE",
+          "Entity 2": "Donnering-BR",
+          "Year of Contract": "Side Letter"
+        }
+      ]
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 841487.6700000002,
+      "Transaction volume\n[EUR]": 841487.6700000002,
+      "Comment": "Mainly Training, Concur and Compensations (low volumes)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D2",
+      "Transaction description": "Application Engineering Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWFR",
+      "Receiver country": "France",
+      "Transaction volume\n[local currency]": 789247.9,
+      "Transaction volume\n[EUR]": 789247.9,
+      "Comment": "Customer paid R&D services",
+      "Contract": []
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Risk Distribution",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 786297.0500000002,
+      "Transaction volume\n[EUR]": 786297.0500000002,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 779355.4199999999,
+      "Transaction volume\n[EUR]": 779355.4199999999,
+      "Comment": "EDL Warehouse, EDL freight cost, Customs, trainings",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWHU",
+      "Receiver country": "Hungary",
+      "Transaction volume\n[local currency]": 773363.73,
+      "Transaction volume\n[EUR]": 773363.73,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#105_100.3.D3.PUR_DWDE_DWHU_2017",
+        "Name of Contract": "#105_100.3.D3.PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWHU",
+        "Year of Contract": "2017"
+      }
+    },
+    {
+      "Transaction type": "C2",
+      "Transaction description": "Trademark License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWZA",
+      "Receiver country": "South Afria",
+      "Transaction volume\n[local currency]": 741288.43,
+      "Transaction volume\n[EUR]": 741288.43,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#134_100.11.C2.TRADE_DWDE_DWZA_2018",
+          "Name of Contract": "#134_100.11.C2.TRADE",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWZA",
+          "Year of Contract": "2018"
+        },
+        {
+          "Contract": "#210_100.11.C2.TRADE.Amend_DWDE_DWZA",
+          "Name of Contract": "#210_100.11.C2.TRADE.Amend",
+          "Entity 1": "DWDE",
+          "Entity 2": "DWZA",
+          "Year of Contract": ""
+        }
+      ]
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWBR",
+      "Receiver country": "Brazil",
+      "Transaction volume\n[local currency]": 725160.24,
+      "Transaction volume\n[EUR]": 725160.24,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#90_100.9.A2.CS_DWDE_DWBR_2016",
+        "Name of Contract": "#90_100.9.A2.CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "D2",
+      "Transaction description": "Application Engineering Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 722293.85,
+      "Transaction volume\n[EUR]": 722293.85,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#195_100.8.D2.A&ES_DWDE_DWIN_2020",
+        "Name of Contract": "#195_100.8.D2.A&ES",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2020"
+      }
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Risk Distribution",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWBR",
+      "Receiver country": "Brazil",
+      "Transaction volume\n[local currency]": 693269.0000000003,
+      "Transaction volume\n[EUR]": 693269.0000000003,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#89_100.9.B1.LRD_DWDE_DWBR_2016",
+        "Name of Contract": "#89_100.9.B1.LRD",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "B2",
+      "Transaction description": "Customer Tooling",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWFR",
+      "Receiver country": "France",
+      "Transaction volume\n[local currency]": 677450.98,
+      "Transaction volume\n[EUR]": 677450.98,
+      "Comment": "Tooling Stellantis",
+      "Contract": []
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Sales Support",
+      "IC Provider": "DWFR",
+      "Provider country": "France",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 620227,
+      "Transaction volume\n[EUR]": 620227,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#137_100.13.D10.ITS_DWDE_DWFR_2018",
+        "Name of Contract": "#137_100.13.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 570224.3899999999,
+      "Transaction volume\n[EUR]": 570224.3899999999,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#166_3.100.D3.PUR_DWHU_DWDE_2020",
+          "Name of Contract": "#166_3.100.D3.PUR",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        },
+        {
+          "Contract": "#167_3.100.D3.PUR_DWHU_DWDE_2020",
+          "Name of Contract": "#167_3.100.D3.PUR",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        }
+      ]
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWES",
+      "Receiver country": "Spain",
+      "Transaction volume\n[local currency]": 559005.98,
+      "Transaction volume\n[EUR]": 559005.98,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#314_100.4.E1.CP_DWDE_DWES_2023",
+        "Name of Contract": "#314_100.4.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Risk Distribution",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 539257.98,
+      "Transaction volume\n[EUR]": 539257.98,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#86_100.6.B1.LRD_DWDE_DWCS_2016",
+        "Name of Contract": "#86_100.6.B1.LRD",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWPT",
+      "Receiver country": "Portugal",
+      "Transaction volume\n[local currency]": 536827.19,
+      "Transaction volume\n[EUR]": 536827.19,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#120_100.5.D10.ITS_DWDE_DWPT_2018",
+        "Name of Contract": "#120_100.5.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWPT",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "C1",
+      "Transaction description": "Technology License",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWZA",
+      "Receiver country": "South Afria",
+      "Transaction volume\n[local currency]": 527510.7699999999,
+      "Transaction volume\n[EUR]": 527510.7699999999,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#135_100.11.C1.TECH_DWDE_DWZA_2018",
+        "Name of Contract": "#135_100.11.C1.TECH",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWZA",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "D9",
+      "Transaction description": "Business Support Services",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 486681.95999999996,
+      "Transaction volume\n[EUR]": 486681.95999999996,
+      "Comment": "Internal Controls, SCP/SCM",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 479078.29999999993,
+      "Transaction volume\n[EUR]": 479078.29999999993,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#251_100.10.D3.PUR_DWDE_DWUS_2020",
+        "Name of Contract": "#251_100.10.D3.PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2020"
+      }
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 467751.18,
+      "Transaction volume\n[EUR]": 467751.18,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#107_100.6.D3.PUR_DWDE_DWCS_2017",
+        "Name of Contract": "#107_100.6.D3.PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2017"
+      }
+    },
+    {
+      "Transaction type": "F3",
+      "Transaction description": "Tooling Cost Allocation",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWCN",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 461298.78,
+      "Transaction volume\n[EUR]": 461298.78,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 448992.73,
+      "Transaction volume\n[EUR]": 448992.73,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#312_100.3.E1.CP_DWDE_DWHU_2023",
+        "Name of Contract": "#312_100.3.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWHU",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWMX",
+      "Receiver country": "Mexico",
+      "Transaction volume\n[local currency]": 411634.58999999997,
+      "Transaction volume\n[EUR]": 411634.58999999997,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#159_100.53.G2.ADP_DWDE_DWMX_2019",
+        "Name of Contract": "#159_100.53.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMX",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Sales Support",
+      "IC Provider": "DWKR",
+      "Provider country": "South Korea",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 400167.1,
+      "Transaction volume\n[EUR]": 400167.1,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#255_15.100.D7.LSS_SKGR_DWDE_2022",
+        "Name of Contract": "#255_15.100.D7.LSS",
+        "Entity 1": "SKGR",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2022"
+      }
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWMX",
+      "Provider country": "Mexico",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 379465.58,
+      "Transaction volume\n[EUR]": 379465.58,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#318_100.53.E1.CP_DWDE_DWMX_2023",
+        "Name of Contract": "#318_100.53.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMX",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWIN",
+      "Provider country": "India",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 364408.88999999996,
+      "Transaction volume\n[EUR]": 364408.88999999996,
+      "Comment": "Mainly costs associated to Expats (social security, etc)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Sales Support",
+      "IC Provider": "DWUS",
+      "Provider country": "United States ",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 340066.14,
+      "Transaction volume\n[EUR]": 340066.14,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#78_10.100.D7.LSS_DWUS_DWDE_2016",
+        "Name of Contract": "#78_10.100.D7.LSS",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "F3",
+      "Transaction description": "Tooling Cost Allocation",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWES",
+      "Receiver country": "Spain",
+      "Transaction volume\n[local currency]": 316307.29000000004,
+      "Transaction volume\n[EUR]": 316307.29000000004,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 306341.21,
+      "Transaction volume\n[EUR]": 306341.21,
+      "Comment": "Support to central functiom",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D8",
+      "Transaction description": "Logistic Services",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 297853.01,
+      "Transaction volume\n[EUR]": 297853.01,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#147_3.100.D8.LOG_DWHU_DWDE_2019",
+          "Name of Contract": "#147_3.100.D8.LOG",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2019"
+        },
+        {
+          "Contract": "#160_3.100.D8.LOG.Amend_DWHU_DWDE_2019",
+          "Name of Contract": "#160_3.100.D8.LOG.Amend",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2019"
+        }
+      ]
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 266729.48999999993,
+      "Transaction volume\n[EUR]": 266729.48999999993,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#108_100.8.D3.PUR_DWDE_DWIN_2017",
+        "Name of Contract": "#108_100.8.D3.PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2017"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWBR",
+      "Provider country": "Brazil",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 260724.22999999998,
+      "Transaction volume\n[EUR]": 260724.22999999998,
+      "Comment": "Mainly costs associated to Expats (social security, etc)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 251293.39,
+      "Transaction volume\n[EUR]": 251293.39,
+      "Comment": "Scrapping, Travels and TP study",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F3",
+      "Transaction description": "Tooling Cost Allocation",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 244053.16,
+      "Transaction volume\n[EUR]": 244053.16,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWHU",
+      "Receiver country": "Hungary",
+      "Transaction volume\n[local currency]": 239814.75,
+      "Transaction volume\n[EUR]": 239814.75,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#150_100.3.G2.ADP_DWDE_DWHU_2019",
+        "Name of Contract": "#150_100.3.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWHU",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "D2",
+      "Transaction description": "Application Engineering Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIT",
+      "Receiver country": "Italy",
+      "Transaction volume\n[local currency]": 205061.5,
+      "Transaction volume\n[EUR]": 205061.5,
+      "Comment": "Please get contract from DWIT LF",
+      "Contract": {
+        "Contract": "#337_100.12.D2.A&ES_DWDE_DWIT_2024 (R&D OTP Ferrari)",
+        "Name of Contract": "#337_100.12.D2.A&ES",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIT",
+        "Year of Contract": "2024 (R&D OTP Ferrari)"
+      }
+    },
+    {
+      "Transaction type": "A1",
+      "Transaction description": "Contract Manufacturing",
+      "IC Provider": "DWBR",
+      "Provider country": "Brazil",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 193757.95000000004,
+      "Transaction volume\n[EUR]": 193757.95000000004,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#66_9.100.A1.CM_DWBR_DWDE_2016",
+        "Name of Contract": "#66_9.100.A1.CM",
+        "Entity 1": "DWBR",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWMS",
+      "Provider country": "Mexico",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 163046.08,
+      "Transaction volume\n[EUR]": 163046.08,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#317_100.57.E1.CP_DWDE_DWMS_2023",
+        "Name of Contract": "#317_100.57.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMS",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 139139.53999999998,
+      "Transaction volume\n[EUR]": 139139.53999999998,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#233_6.100.D10.ITS_DWCS_DWDE_2019",
+          "Name of Contract": "#233_6.100.D10.ITS",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2019"
+        },
+        {
+          "Contract": "#234_6.100.D10.ITS.Amend_DWCS_DWDE_2020",
+          "Name of Contract": "#234_6.100.D10.ITS.Amend",
+          "Entity 1": "DWCS",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        }
+      ]
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWBR",
+      "Receiver country": "Brazil",
+      "Transaction volume\n[local currency]": 137235.93000000005,
+      "Transaction volume\n[EUR]": 137235.93000000005,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#109_100.9.D3.PUR_DWDE_DWBR_2017",
+        "Name of Contract": "#109_100.9.D3.PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2017"
+      }
+    },
+    {
+      "Transaction type": "D6",
+      "Transaction description": "QM Services",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 132803.12,
+      "Transaction volume\n[EUR]": 132803.12,
+      "Comment": "Support to central functiom",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D6",
+      "Transaction description": "QM Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 127460.45999999999,
+      "Transaction volume\n[EUR]": 127460.45999999999,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#153_100.8.D6.QMS_DWDE_DWIN_2019",
+        "Name of Contract": "#153_100.8.D6.QMS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "D9",
+      "Transaction description": "Business Support Services",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 125530.31,
+      "Transaction volume\n[EUR]": 125530.31,
+      "Comment": "TG IPN Projects Support (Michael Braun)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": 119790.35999999999,
+      "Transaction volume\n[EUR]": 119790.35999999999,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#88_100.8.A2.CS_DWDE_DWIN_2016.",
+        "Name of Contract": "#88_100.8.A2.CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2016."
+      }
+    },
+    {
+      "Transaction type": "B1",
+      "Transaction description": "Limited Sales Support",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 115483,
+      "Transaction volume\n[EUR]": 115483,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#78_10.100.D7.LSS_DWUS_DWDE_2016",
+        "Name of Contract": "#78_10.100.D7.LSS",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 108645,
+      "Transaction volume\n[EUR]": 108645,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#200_3.100.D10.ITS_DWHU_DWDE_2020",
+          "Name of Contract": "#200_3.100.D10.ITS",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        },
+        {
+          "Contract": "#243_3.100.D10.ITS_DWHU_DWDE_2020",
+          "Name of Contract": "#243_3.100.D10.ITS",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        }
+      ]
+    },
+    {
+      "Transaction type": "F3",
+      "Transaction description": "Tooling Cost Allocation",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 106511.53,
+      "Transaction volume\n[EUR]": 106511.53,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D9",
+      "Transaction description": "Business Support Services",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 103075,
+      "Transaction volume\n[EUR]": 103075,
+      "Comment": "TG IPN Projects Support (Michael Braun), GCC support",
+      "Contract": []
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWFR",
+      "Receiver country": "France",
+      "Transaction volume\n[local currency]": 85970.61,
+      "Transaction volume\n[EUR]": 85970.61,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#313_100.13.E1.CP_DWDE_DWFR_2023",
+        "Name of Contract": "#313_100.13.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "D6",
+      "Transaction description": "QM Services",
+      "IC Provider": "DWHU",
+      "Provider country": "Hungary",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 85049.52,
+      "Transaction volume\n[EUR]": 85049.52,
+      "Comment": "",
+      "Contract": [
+        {
+          "Contract": "#199_3.100.D6.QMS_DWHU_DWDE_2020",
+          "Name of Contract": "#199_3.100.D6.QMS",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2020"
+        },
+        {
+          "Contract": "#235_3.100.D6.QMS_DWHU_DWDE_2016",
+          "Name of Contract": "#235_3.100.D6.QMS",
+          "Entity 1": "DWHU",
+          "Entity 2": "DWDE",
+          "Year of Contract": "2016"
+        }
+      ]
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWUS",
+      "Provider country": "United States ",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 76374.09000000001,
+      "Transaction volume\n[EUR]": 76374.09000000001,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#316_100.10.E1.CP_DWDE_DWUS_2023",
+        "Name of Contract": "#316_100.10.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 73585.38,
+      "Transaction volume\n[EUR]": 73585.38,
+      "Comment": "Mainly costs associated to Expats (social security, etc)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "ASIMCO",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 69985,
+      "Transaction volume\n[EUR]": 69985,
+      "Comment": "Shared cost of fair at Automechanika",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D8",
+      "Transaction description": "Logistic Services",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 66000,
+      "Transaction volume\n[EUR]": 66000,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#24_4.100.D8.LOG_DWES_DWDE_2016",
+        "Name of Contract": "#24_4.100.D8.LOG",
+        "Entity 1": "DWES",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 66000,
+      "Transaction volume\n[EUR]": 66000,
+      "Comment": "Support to central functiom",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWJP",
+      "Receiver country": "Japan",
+      "Transaction volume\n[local currency]": 63659.61,
+      "Transaction volume\n[EUR]": 63659.61,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#138_100.14.D10.ITS_DWDE_DWJP_2018",
+        "Name of Contract": "#138_100.14.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWJP",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWUS",
+      "Receiver country": "United States ",
+      "Transaction volume\n[local currency]": 58739.26999999997,
+      "Transaction volume\n[EUR]": 58739.26999999997,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#131_100.10.G2.ADP_DWDE_DWUS_2019",
+        "Name of Contract": "#131_100.10.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWPT",
+      "Provider country": "Portugal",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 55102.009999999995,
+      "Transaction volume\n[EUR]": 55102.009999999995,
+      "Comment": "Mainly costs associated to Expats (social security, etc)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWMS",
+      "Receiver country": "Mexico",
+      "Transaction volume\n[local currency]": 46664.15,
+      "Transaction volume\n[EUR]": 46664.15,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#317_100.57.E1.CP_DWDE_DWMS_2023",
+        "Name of Contract": "#317_100.57.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMS",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWPT",
+      "Receiver country": "Portugal",
+      "Transaction volume\n[local currency]": 44503.55,
+      "Transaction volume\n[EUR]": 44503.55,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#152_100.5.G2.ADP_DWDE_DWPT_2019",
+        "Name of Contract": "#152_100.5.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWPT",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIT",
+      "Receiver country": "Italy",
+      "Transaction volume\n[local currency]": 41908.3,
+      "Transaction volume\n[EUR]": 41908.3,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#315_100.12.E1.CP_DWDE_DWIT_2023",
+        "Name of Contract": "#315_100.12.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIT",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWIT",
+      "Provider country": "Italy",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 40648.43,
+      "Transaction volume\n[EUR]": 40648.43,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#314_100.4.E1.CP_DWDE_DWES_2023",
+        "Name of Contract": "#314_100.4.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "B2",
+      "Transaction description": "Customer Tooling",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 35890.53,
+      "Transaction volume\n[EUR]": 35890.53,
+      "Comment": " AUDI CAN Module Hard Tool",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "ZMJ",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 27402.03,
+      "Transaction volume\n[EUR]": 27402.03,
+      "Comment": "WTS support on Pillar II project + CAU travel expenses",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIT",
+      "Receiver country": "Italy",
+      "Transaction volume\n[local currency]": 25874.58,
+      "Transaction volume\n[EUR]": 25874.58,
+      "Comment": "Special Freight",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWFR",
+      "Receiver country": "France",
+      "Transaction volume\n[local currency]": 22714.710000000006,
+      "Transaction volume\n[EUR]": 22714.710000000006,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#137_100.13.D10.ITS_DWDE_DWFR_2018",
+        "Name of Contract": "#137_100.13.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "B2",
+      "Transaction description": "Customer Tooling",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWJP",
+      "Receiver country": "Japan",
+      "Transaction volume\n[local currency]": 20041.79,
+      "Transaction volume\n[EUR]": 20041.79,
+      "Comment": "Tooling compensation (Nexty/Toyota)",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWFR",
+      "Receiver country": "France",
+      "Transaction volume\n[local currency]": 18819.47,
+      "Transaction volume\n[EUR]": 18819.47,
+      "Comment": "EPR and EPC declarations, Concur",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F4",
+      "Transaction description": "Sale of Fixed Assets",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 18376.37,
+      "Transaction volume\n[EUR]": 18376.37,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWFR",
+      "Provider country": "France",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 18010.23,
+      "Transaction volume\n[EUR]": 18010.23,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#313_100.13.E1.CP_DWDE_DWFR_2023",
+        "Name of Contract": "#313_100.13.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "D6",
+      "Transaction description": "QM Services",
+      "IC Provider": "DWES",
+      "Provider country": "Spain",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 15750,
+      "Transaction volume\n[EUR]": 15750,
+      "Comment": "Support to central functiom",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F3",
+      "Transaction description": "Tooling Cost Allocation",
+      "IC Provider": "DWCN",
+      "Provider country": "China",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 14775.64,
+      "Transaction volume\n[EUR]": 14775.64,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D9",
+      "Transaction description": "Business Support Services",
+      "IC Provider": "DWIN",
+      "Provider country": "India",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 13098.88,
+      "Transaction volume\n[EUR]": 13098.88,
+      "Comment": "Support R&D + Support Market",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWIN",
+      "Provider country": "India",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 11050,
+      "Transaction volume\n[EUR]": 11050,
+      "Comment": "Support to central function",
+      "Contract": []
+    },
+    {
+      "Transaction type": "E1",
+      "Transaction description": "Cash Pooling",
+      "IC Provider": "DWPT",
+      "Provider country": "Portugal",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 9617.47,
+      "Transaction volume\n[EUR]": 9617.47,
+      "Comment": "Please get contract from DWPT LF",
+      "Contract": {
+        "Contract": "#332_100.5.E1.CP_DWDE_DWPT_2024",
+        "Name of Contract": "#332_100.5.E1.CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWPT",
+        "Year of Contract": "2024"
+      }
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWIN",
+      "Provider country": "India",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 9112,
+      "Transaction volume\n[EUR]": 9112,
+      "Comment": "Support to central functiom",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWKR",
+      "Receiver country": "South Korea",
+      "Transaction volume\n[local currency]": 8519.41,
+      "Transaction volume\n[EUR]": 8519.41,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#139_100.15.D10.ITS_DWDE_DWKR_2018",
+        "Name of Contract": "#139_100.15.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWKR",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "D10",
+      "Transaction description": "IT Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIT",
+      "Receiver country": "Italy",
+      "Transaction volume\n[local currency]": 7608.400000000001,
+      "Transaction volume\n[EUR]": 7608.400000000001,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#136_100.12.D10.ITS_DWDE_DWIT_2018",
+        "Name of Contract": "#136_100.12.D10.ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIT",
+        "Year of Contract": "2018"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWUS",
+      "Provider country": "United States ",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 7473.01,
+      "Transaction volume\n[EUR]": 7473.01,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#313_10.100.F1.REIMB_DWUS_DWDE_2023",
+        "Name of Contract": "#313_10.100.F1.REIMB",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2023"
+      }
+    },
+    {
+      "Transaction type": "D1",
+      "Transaction description": "Contract Research & Development",
+      "IC Provider": "DWBR",
+      "Provider country": "Brazil",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 7431.86,
+      "Transaction volume\n[EUR]": 7431.86,
+      "Comment": "R&D activities for central function",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWJP",
+      "Provider country": "Japan",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 4009.41,
+      "Transaction volume\n[EUR]": 4009.41,
+      "Comment": "Freight costs and rework",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWBR",
+      "Provider country": "Brazil",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 3525.55,
+      "Transaction volume\n[EUR]": 3525.55,
+      "Comment": "Support to central functiom",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F3",
+      "Transaction description": "Tooling Cost Allocation",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWHU",
+      "Receiver country": "Hungary",
+      "Transaction volume\n[local currency]": 909.5,
+      "Transaction volume\n[EUR]": 909.5,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D3",
+      "Transaction description": "Purchasing Services",
+      "IC Provider": "DWUS",
+      "Provider country": "United States ",
+      "IC Recipient": "DWDE",
+      "Receiver country": "Germany",
+      "Transaction volume\n[local currency]": 596.3,
+      "Transaction volume\n[EUR]": 596.3,
+      "Comment": "Support to central functiom",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWJP",
+      "Receiver country": "Japan",
+      "Transaction volume\n[local currency]": 306.7399999999998,
+      "Transaction volume\n[EUR]": 306.7399999999998,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#158_100.14.G2.ADP_DWDE_DWJP_2019",
+        "Name of Contract": "#158_100.14.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWJP",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "SES",
+      "Receiver country": "China",
+      "Transaction volume\n[local currency]": 9.06,
+      "Transaction volume\n[EUR]": 9.06,
+      "Comment": "Free of charge Samples",
+      "Contract": []
+    },
+    {
+      "Transaction type": "A2",
+      "Transaction description": "Component Supply",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWHU",
+      "Receiver country": "Hungary",
+      "Transaction volume\n[local currency]": -983.9292913385818,
+      "Transaction volume\n[EUR]": -983.9292913385818,
+      "Comment": "Mainly CN for pallets sold in 2021 + Samples",
+      "Contract": []
+    },
+    {
+      "Transaction type": "D2",
+      "Transaction description": "Application Engineering Services",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWJP",
+      "Receiver country": "Japan",
+      "Transaction volume\n[local currency]": -1956.5099999999984,
+      "Transaction volume\n[EUR]": -1956.5099999999984,
+      "Comment": "Customer paid R&D services",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F4",
+      "Transaction description": "Sale of Fixed Assets",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWHU",
+      "Receiver country": "Hungary",
+      "Transaction volume\n[local currency]": -10492.199999999997,
+      "Transaction volume\n[EUR]": -10492.199999999997,
+      "Comment": "",
+      "Contract": []
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWBR",
+      "Receiver country": "Brazil",
+      "Transaction volume\n[local currency]": -102024.81999999999,
+      "Transaction volume\n[EUR]": -102024.81999999999,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#154_100.9.G2.ADP_DWDE_DWBR_2019",
+        "Name of Contract": "#154_100.9.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2019"
+      }
+    },
+    {
+      "Transaction type": "F1",
+      "Transaction description": "Reimbursement",
+      "IC Provider": "DWDE",
+      "Provider country": "Germany",
+      "IC Recipient": "DWIN",
+      "Receiver country": "India",
+      "Transaction volume\n[local currency]": -136049.84999999998,
+      "Transaction volume\n[EUR]": -136049.84999999998,
+      "Comment": "",
+      "Contract": {
+        "Contract": "#169_100.8.G2.ADP_DWDE_DWIN_2020",
+        "Name of Contract": "#169_100.8.G2.ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2020"
+      }
+    }
+  ]
+}
