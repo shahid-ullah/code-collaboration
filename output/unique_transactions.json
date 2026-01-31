@@ -1,0 +1,82 @@
+[
+  {
+    "Transaction Type": "A1",
+    "Transaction Description": "Contract Manufacturing",
+    "Transaction_abbrv": "CM"
+  },
+  {
+    "Transaction Type": "B1",
+    "Transaction Description": "Limited Risk Distribution",
+    "Transaction_abbrv": "LRD"
+  },
+  {
+    "Transaction Type": "F2",
+    "Transaction Description": "Copper Allocation",
+    "Transaction_abbrv": "CCA"
+  },
+  {
+    "Transaction Type": "C1",
+    "Transaction Description": "Technology License",
+    "Transaction_abbrv": "TECH"
+  },
+  {
+    "Transaction Type": "A2",
+    "Transaction Description": "Component Supply",
+    "Transaction_abbrv": "CM"
+  },
+  {
+    "Transaction Type": "C2",
+    "Transaction Description": "Trademark License",
+    "Transaction_abbrv": "TRADE"
+  },
+  {
+    "Transaction Type": "D1",
+    "Transaction Description": "Contract Research & Development",
+    "Transaction_abbrv": "CT"
+  },
+  {
+    "Transaction Type": "D9",
+    "Transaction Description": "Business Support Services",
+    "Transaction_abbrv": "BSS"
+  },
+  {
+    "Transaction Type": "E1",
+    "Transaction Description": "Cash Pooling",
+    "Transaction_abbrv": "CP"
+  },
+  {
+    "Transaction Type": "D2",
+    "Transaction Description": "Application Engineering Services",
+    "Transaction_abbrv": "A"
+  },
+  {
+    "Transaction Type": "D10",
+    "Transaction Description": "IT Services",
+    "Transaction_abbrv": "ITS"
+  },
+  {
+    "Transaction Type": "E2",
+    "Transaction Description": "Intercompany Loan",
+    "Transaction_abbrv": "LOANS"
+  },
+  {
+    "Transaction Type": "D3",
+    "Transaction Description": "Purchasing Services",
+    "Transaction_abbrv": "PUR"
+  },
+  {
+    "Transaction Type": "F1",
+    "Transaction Description": "Reimbursement",
+    "Transaction_abbrv": "ADP"
+  },
+  {
+    "Transaction Type": "D8",
+    "Transaction Description": "Logistic Services",
+    "Transaction_abbrv": "LOG"
+  },
+  {
+    "Transaction Type": "D6",
+    "Transaction Description": "QM Services",
+    "Transaction_abbrv": "QMS"
+  }
+]
