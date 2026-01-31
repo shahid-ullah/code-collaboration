@@ -1,0 +1,8 @@
+.env
+.env.example
+__pycache__/
+data/
+output/
+output_log.txt
+test_output.txt
+test_pipeline.py

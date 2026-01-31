@@ -1,0 +1,37 @@
+[
+  {
+    "header": "A1 - Contract Manufacturing",
+    "content": "Transfer pricing documentation for contract manufacturing transactions within CLIENT_GROUP_NAME"
+  },
+  {
+    "header": "Description of Controlled Transaction",
+    "content": "In the transaction under review, a manufacturing entity within CLIENT_GROUP_NAME (Contract Manufacturer) fabricates finished goods according to specific product and quality standards mandated by another CLIENT_GROUP_NAME entity (Principal or Recipient).Within this framework, the Contract Manufacturer (Supplier) additionally performs activities associated with assembling, testing and repairing of finished goods on behalf of the Principal. Finished goods are either distributed by the Principal to third parties or are forwarded to related CLIENT_GROUP_NAME entities for further resale.Generally, CLIENT_ACHRONIMOUS acts as the Principal regarding the contract manufacturing activities within CLIENT_GROUP_NAME, but there are other constellations in which other CLIENT_GROUP_NAME entities act as Principal or Recipient for these activities, too."
+  },
+  {
+    "header": "Research and Development",
+    "content": "CLIENT_ACHRONIMOUS oversees R&D functions within the CLIENT_GROUP_NAME. Additionally, a specific entity within the group, serving as a Contract R&D Service Provider, conducts contract R&D services for another CLIENT_GROUP_NAME entity, typically CLIENT_ACHRONIMOUS (Contract R&D Recipient/Principal), following detailed instructions provided. As the exclusive proprietor of all intellectual property (“IP”) rights stemming from the contract R&D endeavors undertaken by Contract R&D Service Providers, the Contract R&D Recipient is granted complete autonomy to utilize and/or exploit these rights at its sole discretion. "
+  },
+  {
+    "header": "Determination of the Production Program",
+    "content": "The production program is determined at the beginning of each fiscal year based on the sales plan for the whole CLIENT_GROUP_NAME by CLIENT_ACHRONIMOUS. During the year the production program is adapted, taking the actual sales figures into account."
+  },
+  {
+    "header": "Operative Production Planning",
+    "content": "The operative production planning and control is carried out independently by the CLIENT_GROUP_NAME manufacturing entity, while CLIENT_ACHRONIMOUS (Principal) is responsible for the Strategic Production Planning. The production planning and control includes in particular the economic use of the production resources, as well as the utilization of production personnel and machines."
+  },
+  {
+    "header": "Logistics",
+    "content": "1. Stock-Keeping/Inventory Management , 2. Delivery Scheduling, Packing and Shipping , 3.Import/Export Customs Procedures , While each entity is responsible for its logistics activities, they may receive support through intra-group logistics services.  "
+  },
+  {
+    "header": "Assets Used",
+    "content": "The CLIENT_GROUP_NAME manufacturing entities are the owners of the production facilities and other fixed assets include the following: 1.Local Technical Infrastructure/IT , 2.Machinery and Equipment 3.Offices and Office Equipment ,\n The CLIENT_GROUP_NAME manufacturing entities own the process and basic manufacturing know-how that is relevant to the manufacture of contract products as well as providing the corresponding manufacturing services. CLIENT_ACHRONIMOUS is the owner of the “ClIENT_BRAND” logo and technology and grants its related entities the non-exclusive right to designate its premises, letters and forms with this label and technology. In addition, CLIENT_ACHRONIMOUS is the owner of the central IT infrastructure and makes it available to all CLIENT_GROUP_NAME manufacturing entities in the form of IT services (software, licenses, applications, etc.), the proportionate costs of which CLIENT_ACHRONIMOUS shares with the CLIENT_GROUP_NAME manufacturing entities."
+  },
+  {
+    "header": "Capacity Utilization Risk",
+    "content": "As part of the CLIENT_GROUP_NAME budgeting process, the ongoing remuneration between Principal and CLIENT_GROUP_NAME manufacturing entities is determined on the basis of an external target margin. If this margin is achieved throughout the year (or deviates only insignificantly), no adjustments will be made, and no capacity utilization materialized. However, if the margin is significantly missed, the Principal ensures that the CLIENT_GROUP_NAME manufacturing entities achieves its target margin. Thus, this risk is materially borne by the Principal (Recipient)."
+  },
+  {
+    "header": "Product Liability and Warranty Risk",
+    "content": "The CLIENT_GROUP_NAME manufacturing entities are liable for internal costs incurred as the result of non-compliance with defined and/or specified quality requirements (defect costs), whereas the Principal (Recipient) is liable for any external defect costs including product liability."
+  }]
