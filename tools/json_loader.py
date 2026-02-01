@@ -1,6 +1,4 @@
-"""
-JSON Loader Tool - Load and save JSON data files.
-"""
+
 
 import json
 from pathlib import Path
@@ -49,7 +47,7 @@ def save_json_file(data: Any, file_path: str, pretty: bool = True) -> str:
         else:
             json.dump(data, f, ensure_ascii=False)
     
-    print(f"✅ Saved: {file_path}")
+    print(f"Saved: {file_path}")
     return str(path)
 
 

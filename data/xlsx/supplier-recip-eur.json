@@ -1,0 +1,663 @@
+[
+  {
+    "Transaction Type": "A1",
+    "Transaction Description": "Contract Manufacturing",
+    "Transactions": [
+      {
+        "IC Provider": "DWES",
+        "IC Recipient": "DWDE",
+        "EUR": "241,665,430"
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": "187,994,880"
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 5297308.85
+      },
+      {
+        "IC Provider": "DWIN",
+        "IC Recipient": "DWDE",
+        "EUR": 3823035.7800000007
+      },
+      {
+        "IC Provider": "DWUS",
+        "IC Recipient": "DWDE",
+        "EUR": 901461.0100000002
+      },
+      {
+        "IC Provider": "DWBR",
+        "IC Recipient": "DWDE",
+        "EUR": 193757.95000000004
+      }
+    ]
+  },
+  {
+    "Transaction Type": "B1",
+    "Transaction Description": "Limited Risk Distribution",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBE",
+        "EUR": "83,554,120"
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 5374067.639999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWJP",
+        "EUR": 1328271.55
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 693269.0000000003
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWCN",
+        "EUR": 539257.98
+      }
+    ]
+  },
+  {
+    "Transaction Type": "C1",
+    "Transaction Description": "Technology License",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": "17,662,840"
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 6303587.75
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 6303587.75
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 3214801.85
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 3214801.85
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 3214801.85
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 3214801.85
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWZA",
+        "EUR": 527510.7699999999
+      }
+    ]
+  },
+  {
+    "Transaction Type": "C2",
+    "Transaction Description": "Trademark License",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": "7,998,430"
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 9696310.9
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 9696310.9
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 5908195.739999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 5908195.739999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 2532582.85
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 2532582.85
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWZA",
+        "EUR": 741288.43
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWZA",
+        "EUR": 741288.43
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D10",
+    "Transaction Description": "IT Services",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": "3,884,560"
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWHU",
+        "EUR": 3375952.9000000004
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWHU",
+        "EUR": 3375952.9000000004
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWCN",
+        "EUR": 2620066.259999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWCN",
+        "EUR": 2620066.259999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 2124018.91
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 1646846.5400000005
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 1646846.5400000005
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWES",
+        "EUR": 1307745.29
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "SES",
+        "EUR": 1287731.4700000002
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "SES",
+        "EUR": 1287731.4700000002
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 847329.6800000002
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 847329.6800000002
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWPT",
+        "EUR": 536827.19
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 139139.53999999998
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 139139.53999999998
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 108645
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 108645
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWJP",
+        "EUR": 63659.61
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWFR",
+        "EUR": 22714.710000000006
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWKR",
+        "EUR": 8519.41
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIT",
+        "EUR": 7608.400000000001
+      }
+    ]
+  },
+  {
+    "Transaction Type": "E1",
+    "Transaction Description": "Cash Pooling",
+    "Transactions": [
+      {
+        "IC Provider": "DWFR",
+        "IC Recipient": "DWDE",
+        "EUR": "6,224,910"
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 6046832.5
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWES",
+        "EUR": 559005.98
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 448992.73
+      },
+      {
+        "IC Provider": "DWMX",
+        "IC Recipient": "DWDE",
+        "EUR": 379465.58
+      },
+      {
+        "IC Provider": "DWMS",
+        "IC Recipient": "DWDE",
+        "EUR": 163046.08
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWFR",
+        "EUR": 85970.61
+      },
+      {
+        "IC Provider": "DWUS",
+        "IC Recipient": "DWDE",
+        "EUR": 76374.09000000001
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWMS",
+        "EUR": 46664.15
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIT",
+        "EUR": 41908.3
+      },
+      {
+        "IC Provider": "DWIT",
+        "IC Recipient": "DWDE",
+        "EUR": 40648.43
+      },
+      {
+        "IC Provider": "DWFR",
+        "IC Recipient": "DWDE",
+        "EUR": 18010.23
+      },
+      {
+        "IC Provider": "DWPT",
+        "IC Recipient": "DWDE",
+        "EUR": 9617.47
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D1",
+    "Transaction Description": "Contract Research & Development",
+    "Transactions": [
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 8988631.379999992
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 4056812.730000002
+      },
+      {
+        "IC Provider": "DWIN",
+        "IC Recipient": "DWDE",
+        "EUR": 2231198.7700000005
+      },
+      {
+        "IC Provider": "DWES",
+        "IC Recipient": "DWDE",
+        "EUR": 2152217.2100000004
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "SES",
+        "EUR": 1009338.02
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D8",
+    "Transaction Description": "Business Support Services",
+    "Transactions": [
+      {
+        "IC Provider": "DWPT",
+        "IC Recipient": "DWDE",
+        "EUR": 7981145.57000001
+      }
+    ]
+  },
+  {
+    "Transaction Type": "A2",
+    "Transaction Description": "Component Supply",
+    "Transactions": [
+      {
+        "IC Provider": "DWES",
+        "IC Recipient": "DWDE",
+        "EUR": 7891987.1814049585
+      },
+      {
+        "IC Provider": "DWES",
+        "IC Recipient": "DWDE",
+        "EUR": 7891987.1814049585
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 4116464.0700000003
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWCN",
+        "EUR": 3515191.06
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 725160.24
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 119790.35999999999
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D2",
+    "Transaction Description": "Application Engineering Services",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 4324487.1865628
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 722293.85
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIT",
+        "EUR": 205061.5
+      }
+    ]
+  },
+  {
+    "Transaction Type": "E2",
+    "Transaction Description": "Intercompany Loan",
+    "Transactions": [
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 2944079.86
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 2944079.86
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 2944079.86
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 2944079.86
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 2944079.86
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 2944079.86
+      },
+      {
+        "IC Provider": "DWCN",
+        "IC Recipient": "DWDE",
+        "EUR": 2944079.86
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D3",
+    "Transaction Description": "Purchasing Services",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWES",
+        "EUR": 1203029.1500000001
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWHU",
+        "EUR": 773363.73
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 570224.3899999999
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 570224.3899999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 479078.29999999993
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWCN",
+        "EUR": 467751.18
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 266729.48999999993
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": 137235.93000000005
+      }
+    ]
+  },
+  {
+    "Transaction Type": "B1",
+    "Transaction Description": "Limited Sales Support",
+    "Transactions": [
+      {
+        "IC Provider": "DWJP",
+        "IC Recipient": "DWDE",
+        "EUR": 1119930.9699999997
+      },
+      {
+        "IC Provider": "DWFR",
+        "IC Recipient": "DWDE",
+        "EUR": 620227
+      },
+      {
+        "IC Provider": "DWKR",
+        "IC Recipient": "DWDE",
+        "EUR": 400167.1
+      },
+      {
+        "IC Provider": "DWUS",
+        "IC Recipient": "DWDE",
+        "EUR": 340066.14
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 115483
+      }
+    ]
+  },
+  {
+    "Transaction Type": "F1",
+    "Transaction Description": "Reimbursement",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWES",
+        "EUR": 899431.1299999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWMX",
+        "EUR": 411634.58999999997
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWHU",
+        "EUR": 239814.75
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWUS",
+        "EUR": 58739.26999999997
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWPT",
+        "EUR": 44503.55
+      },
+      {
+        "IC Provider": "DWUS",
+        "IC Recipient": "DWDE",
+        "EUR": 7473.01
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWJP",
+        "EUR": 306.7399999999998
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWBR",
+        "EUR": -102024.81999999999
+      },
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": -136049.84999999998
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D8",
+    "Transaction Description": "Logistic Services",
+    "Transactions": [
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 297853.01
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 297853.01
+      },
+      {
+        "IC Provider": "DWES",
+        "IC Recipient": "DWDE",
+        "EUR": 66000
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D6",
+    "Transaction Description": "QM Services",
+    "Transactions": [
+      {
+        "IC Provider": "DWDE",
+        "IC Recipient": "DWIN",
+        "EUR": 127460.45999999999
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 85049.52
+      },
+      {
+        "IC Provider": "DWHU",
+        "IC Recipient": "DWDE",
+        "EUR": 85049.52
+      }
+    ]
+  }
+]

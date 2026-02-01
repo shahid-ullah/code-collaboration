@@ -1,6 +1,3 @@
-"""
-Base Pipeline Classes and Result Handling.
-"""
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -100,7 +97,7 @@ class BasePipeline(ABC):
     def _handle_error(self, error: Exception, context: str = ""):
         """Handle and log an error."""
         error_msg = f"[{self.name}] {context}: {str(error)}" if context else f"[{self.name}] {str(error)}"
-        print(f"❌ {error_msg}")
+        print(f"[ERROR] {error_msg}")
         if self._result:
             self._result.add_error(error_msg)
 

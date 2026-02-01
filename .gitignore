@@ -1,8 +1,12 @@
 .env
-.env.example
 __pycache__/
-data/
 output/
 output_log.txt
 test_output.txt
 test_pipeline.py
+test_tracing.py
+venv/
+.vscode/
+test_workflows_tracing.py
+pipeline.db
+input/

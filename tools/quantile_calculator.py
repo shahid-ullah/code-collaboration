@@ -1,6 +1,4 @@
-"""
-Quantile Calculator Tool - Calculate statistical quartiles for transaction data.
-"""
+
 
 import numpy as np
 from typing import Dict, List, Any, Optional
@@ -166,5 +164,5 @@ def calculate_and_save_quantiles(
     with open(output_file, 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     
-    print(f"✅ Saved quantiles: {output_path}")
+    print(f"Saved quantiles: {output_path}")
     return result

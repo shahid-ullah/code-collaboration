@@ -36,7 +36,7 @@ def get_llm_config(provider: Optional[LLMProvider] = None) -> LlmConfig:
     
     # Auto-detect based on available keys
     if settings.AZURE_OPENAI_API_KEY and settings.AZURE_OPENAI_ENDPOINT:
-        print(f"🔧 Using Azure OpenAI (deployment: {settings.AZURE_OPENAI_DEPLOYMENT})")
+        print(f" Using Azure OpenAI (deployment: {settings.AZURE_OPENAI_DEPLOYMENT})")
         return LlmConfig.azure_openai(
             api_key=settings.AZURE_OPENAI_API_KEY,
             deployment_name=settings.AZURE_OPENAI_DEPLOYMENT,
@@ -45,27 +45,27 @@ def get_llm_config(provider: Optional[LLMProvider] = None) -> LlmConfig:
         )
     
     if settings.OPENAI_API_KEY:
-        print("🔧 Using OpenAI")
+        print(" Using OpenAI")
         return LlmConfig.openai(
             api_key=settings.OPENAI_API_KEY,
             model="gpt-4o-mini"
         )
     
     if settings.ANTHROPIC_API_KEY:
-        print("🔧 Using Anthropic")
+        print(" Using Anthropic")
         return LlmConfig.anthropic(
             api_key=settings.ANTHROPIC_API_KEY,
             model="claude-sonnet-4-20250514"
         )
     
     if settings.DEEPSEEK_API_KEY:
-        print("🔧 Using DeepSeek")
+        print(" Using DeepSeek")
         return LlmConfig.deepseek(
             api_key=settings.DEEPSEEK_API_KEY,
             model="deepseek-chat"
         )
     
-    print("\n❌ ERROR: No LLM API key found!")
+    print("\n[ERROR] ERROR: No LLM API key found!")
     print("Set one of: AZURE_OPENAI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY")
     sys.exit(1)
 

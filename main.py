@@ -132,22 +132,22 @@ def main(xlsx_filename: str = "input.xlsx"):
     start_time = time.time()
     
     print("=" * 70)
-    print("🚀 GraphBit Multi-Agent Content Generation Pipeline")
+    print("GraphBit Multi-Agent Content Generation Pipeline")
     print("=" * 70)
-    print(f"📁 Data Directory: {settings.DATA_DIR}")
-    print(f"📁 Output Directory: {settings.OUTPUT_DIR}")
+    print(f"Data Directory: {settings.DATA_DIR}")
+    print(f"Output Directory: {settings.OUTPUT_DIR}")
     print()
     
     # =========================================================================
     # Initialize Database
     # =========================================================================
-    print("🗄️  Initializing Database...")
+    print("Initializing Database...")
     init_db()
     db = get_db_session()
     
     # Create pipeline run record
     pipeline_run = create_pipeline_run(db, xlsx_filename)
-    print(f"  ✓ Pipeline Run ID: {pipeline_run.id}")
+    print(f"  - Pipeline Run ID: {pipeline_run.id}")
     
     try:
         # Get LLM configuration
@@ -163,42 +163,42 @@ def main(xlsx_filename: str = "input.xlsx"):
         # PHASE 1: Load Data and Store in Database
         # =========================================================================
         print("\n" + "─" * 70)
-        print("📥 PHASE 1: Loading Data & Storing in Database")
+        print("PHASE 1: Loading Data & Storing in Database")
         print("─" * 70)
         
         # Load entity data
         entity_data = load_entity_data(str(settings.DATA_DIR))
-        print(f"  ✓ Entity: {entity_data.get('Company name', 'Unknown')}")
+        print(f"  - Entity: {entity_data.get('Company name', 'Unknown')}")
         
         # Load management data
         management_data = load_management_data(str(settings.DATA_DIR))
-        print(f"  ✓ Management: {len(management_data)} personnel entries")
+        print(f"  - Management: {len(management_data)} personnel entries")
         
         # Load transaction data
         transaction_data = load_transaction_data(str(settings.DATA_DIR))
         grouped_transactions = group_transactions_by_type(transaction_data)
         unique_types = get_unique_transaction_types(transaction_data)
         
-        print(f"  ✓ Transactions: {len(transaction_data)} records")
-        print(f"  ✓ Transaction Types: {len(unique_types)}")
+        print(f"  - Transactions: {len(transaction_data)} records")
+        print(f"  - Transaction Types: {len(unique_types)}")
         for t in unique_types:
             print(f"      - {t['type']}: {t['description']}")
         
         # Store all input data in database
-        print("\n  📦 Storing input data in database...")
+        print("\n  Storing input data in database...")
         db_result = load_all_data_to_db(
             db, pipeline_run.id,
             entity_data=entity_data,
             management_data=management_data,
             transactions=transaction_data
         )
-        print(f"  ✓ Stored: {db_result['entity']} entity, {db_result['management']} personnel, {db_result['transactions']} transactions")
+        print(f"  - Stored: {db_result['entity']} entity, {db_result['management']} personnel, {db_result['transactions']} transactions")
         
         # =========================================================================
         # PHASE 2: Initialize Orchestrator and Workflows
         # =========================================================================
         print("\n" + "─" * 70)
-        print("⚙️  PHASE 2: Initializing Multi-Agent Workflows")
+        print("PHASE 2: Initializing Multi-Agent Workflows")
         print("─" * 70)
         
         # Configure orchestrator
@@ -221,15 +221,15 @@ def main(xlsx_filename: str = "input.xlsx"):
         orchestrator.register_pipeline("management", management_workflow)
         orchestrator.register_pipeline("transactions", transaction_workflow)
         
-        print("  ✓ Entity Description Workflow (2 agents: Generator → Validator)")
-        print("  ✓ Management Reporting Workflow (2 agents: Generator → Validator)")
-        print("  ✓ Transaction Documentation Workflow (Dynamic agents per type)")
+        print("  - Entity Description Workflow (2 agents: Generator -> Validator)")
+        print("  - Management Reporting Workflow (2 agents: Generator -> Validator)")
+        print("  - Transaction Documentation Workflow (Dynamic agents per type)")
         
         # =========================================================================
         # PHASE 3: Execute Pipelines
         # =========================================================================
         print("\n" + "─" * 70)
-        print("🎯 PHASE 3: Executing Multi-Agent Pipelines")
+        print("PHASE 3: Executing Multi-Agent Pipelines")
         print("─" * 70)
         
         # Set shared context data
@@ -251,9 +251,9 @@ def main(xlsx_filename: str = "input.xlsx"):
             ["transactions"]           # Run after
         ]
         
-        print("\n📦 Execution Strategy:")
-        print("  • Group 1 (Parallel): Entity + Management workflows")
-        print("  • Group 2 (Sequential): Transaction workflows")
+        print("\nExecution Strategy:")
+        print("  - Group 1 (Parallel): Entity + Management workflows")
+        print("  - Group 2 (Sequential): Transaction workflows")
         
         result = orchestrator.execute_parallel(pipeline_groups)
         
@@ -261,7 +261,7 @@ def main(xlsx_filename: str = "input.xlsx"):
         # PHASE 4: Save Results to Files and Database
         # =========================================================================
         print("\n" + "─" * 70)
-        print("💾 PHASE 4: Saving Results to Files & Database")
+        print("PHASE 4: Saving Results to Files & Database")
         print("─" * 70)
         
         if result.is_success:
@@ -278,12 +278,12 @@ def main(xlsx_filename: str = "input.xlsx"):
                 execution_time_ms=execution_time_ms
             )
             
-            print(f"\n  📊 Pipeline Statistics:")
-            print(f"     • Status: {'✅ Success' if result.status.value == 'success' else '⚠️ Partial Success'}")
-            print(f"     • Execution Time: {execution_time_ms:.2f}ms")
-            print(f"     • Errors: {len(result.errors)}")
-            print(f"     • Warnings: {len(result.warnings)}")
-            print(f"     • Database Run ID: {pipeline_run.id}")
+            print(f"\n  Pipeline Statistics:")
+            print(f"     - Status: {'Success' if result.status.value == 'success' else 'Partial Success'}")
+            print(f"     - Execution Time: {execution_time_ms:.2f}ms")
+            print(f"     - Errors: {len(result.errors)}")
+            print(f"     - Warnings: {len(result.warnings)}")
+            print(f"     - Database Run ID: {pipeline_run.id}")
         else:
             # Update pipeline run with failure
             update_pipeline_run(
@@ -291,23 +291,23 @@ def main(xlsx_filename: str = "input.xlsx"):
                 status="failed",
                 error_message="; ".join(result.errors)
             )
-            print(f"\n  ❌ Pipeline failed with errors:")
+            print(f"\n  [FAILED] Pipeline failed with errors:")
             for error in result.errors:
-                print(f"     • {error}")
+                print(f"     - {error}")
         
         # =========================================================================
         # SUMMARY
         # =========================================================================
         print("\n" + "=" * 70)
-        print("✅ Pipeline Complete!")
+        print("Pipeline Complete!")
         print("=" * 70)
-        print(f"📁 Output Directory: {settings.OUTPUT_DIR}")
-        print(f"🗄️  Database Run ID: {pipeline_run.id}")
-        print("\n📄 Generated Files:")
+        print(f"Output Directory: {settings.OUTPUT_DIR}")
+        print(f"Database Run ID: {pipeline_run.id}")
+        print("\nGenerated Files:")
         
         output_files = list(settings.OUTPUT_DIR.glob("*.json"))
         for f in output_files:
-            print(f"   • {f.name}")
+            print(f"   - {f.name}")
         
         print("\n" + "=" * 70)
         
@@ -320,7 +320,7 @@ def main(xlsx_filename: str = "input.xlsx"):
             status="failed",
             error_message=str(e)
         )
-        print(f"\n❌ Pipeline failed with exception: {e}")
+        print(f"\n[FAILED] Pipeline failed with exception: {e}")
         raise
     finally:
         # Close database session

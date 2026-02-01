@@ -2,6 +2,7 @@
 let selectedFile = null;
 let currentDocxPath = null;
 let currentZoom = 100;
+let isEditMode = false;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
@@ -148,6 +149,9 @@ async function generateDocument() {
             // Show document info and actions
             document.getElementById('docInfoSection').style.display = 'block';
             document.getElementById('actionsSection').style.display = 'block';
+            document.getElementById('editModeSection').style.display = 'block';
+            document.getElementById('toolbarDownload').style.display = 'flex';
+            document.getElementById('toolbarHint').textContent = '(Click Edit Mode to edit)';
             document.getElementById('docFileName').textContent = docxFile;
             
             // Load and display the document preview
@@ -251,6 +255,96 @@ function downloadDocument() {
     document.body.removeChild(link);
     
     updateStatus('Document downloaded - open in Microsoft Word to edit');
+}
+
+// Open in editor
+function openInEditor() {
+    if (!currentDocxPath) {
+        alert('No document available to edit');
+        return;
+    }
+    
+    // Open the document viewer with the current file
+    window.open(`/viewer?file=${encodeURIComponent(currentDocxPath)}`, '_blank');
+}
+
+// Toggle edit mode
+function toggleEditMode() {
+    isEditMode = document.getElementById('editToggle').checked;
+    const documentContent = document.getElementById('documentContent');
+    const formattingTools = document.getElementById('formattingTools');
+    const editModeLabel = document.getElementById('editModeLabel');
+    const editHint = document.getElementById('editHint');
+    
+    documentContent.contentEditable = isEditMode ? 'true' : 'false';
+    formattingTools.style.display = isEditMode ? 'flex' : 'none';
+    
+    if (isEditMode) {
+        editModeLabel.textContent = 'Edit Mode ON';
+        editHint.textContent = 'Click in document to edit';
+        documentContent.style.border = '2px solid #2563eb';
+        documentContent.style.cursor = 'text';
+        updateStatus('Edit mode enabled - click in document to edit');
+    } else {
+        editModeLabel.textContent = 'View Only';
+        editHint.textContent = 'Enable to edit the document';
+        documentContent.style.border = 'none';
+        documentContent.style.cursor = 'default';
+        updateStatus('View mode');
+    }
+}
+
+// Format text commands
+function formatText(command, value = null) {
+    document.execCommand(command, false, value);
+}
+
+// Change heading
+function changeHeading() {
+    const heading = document.getElementById('headingSelect').value;
+    if (heading) {
+        formatText('formatBlock', heading);
+    }
+    document.getElementById('headingSelect').value = '';
+}
+
+// Download as PDF
+async function downloadAsPDF() {
+    if (!currentDocxPath) {
+        alert('No document available');
+        return;
+    }
+    
+    const content = document.getElementById('documentContent');
+    const filename = currentDocxPath.replace('.docx', '') + '.pdf';
+    
+    updateStatus('Generating PDF...');
+    
+    try {
+        const opt = {
+            margin: [0.75, 0.75, 0.75, 0.75],
+            filename: filename,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { 
+                scale: 2,
+                useCORS: true,
+                letterRendering: true
+            },
+            jsPDF: { 
+                unit: 'in', 
+                format: 'letter', 
+                orientation: 'portrait' 
+            },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+        
+        await html2pdf().set(opt).from(content).save();
+        updateStatus('PDF downloaded');
+    } catch (error) {
+        console.error('Error generating PDF:', error);
+        alert('Failed to generate PDF: ' + error.message);
+        updateStatus('PDF generation failed');
+    }
 }
 
 // Zoom functions

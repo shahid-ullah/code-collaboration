@@ -1,9 +1,3 @@
-"""
-Database Models and Utilities
-==============================
-SQLAlchemy models for tracking pipeline runs, input data, and output data.
-Provides comprehensive data persistence for the transfer pricing documentation pipeline.
-"""
 
 import json
 from datetime import datetime
@@ -216,7 +210,7 @@ class QuantileStats(Base):
 def init_db():
     """Initialize the database, creating all tables."""
     Base.metadata.create_all(bind=engine)
-    print("✓ Database initialized")
+    print("- Database initialized")
 
 
 def get_db() -> Session:

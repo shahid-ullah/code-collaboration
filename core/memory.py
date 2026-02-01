@@ -1,8 +1,3 @@
-"""
-Shared Memory and Context Management for Multi-Agent Workflows.
-
-Provides context sharing between agents and memory persistence across workflow executions.
-"""
 
 from typing import Dict, Any, Optional, List
 from dataclasses import dataclass, field

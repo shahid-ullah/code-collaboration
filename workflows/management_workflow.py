@@ -1,14 +1,8 @@
-"""
-Management Reporting Workflow - Multi-agent workflow for management hierarchy descriptions.
 
-Workflow Structure:
-1. Hierarchy Analyzer Agent - Analyzes management structure
-2. Content Generator Agent - Generates narrative description
-3. Quality Validator Agent - Validates and refines content
-"""
 
 from typing import Dict, Any, List, Optional
 from graphbit import Workflow, Node, Executor, LlmConfig
+from bitpulse import AutoTracer
 
 from core.pipeline import BasePipeline, PipelineResult, PipelineStatus
 from core.memory import ContextManager
@@ -23,14 +17,21 @@ class ManagementWorkflow(BasePipeline):
         super().__init__("Management Reporting Workflow")
         self.timeout_seconds = timeout_seconds
     
-    def execute(
+    async def execute(
         self,
         context: Optional[ContextManager] = None,
         llm_config: Optional[LlmConfig] = None,
-        management_data: Optional[List[Dict[str, Any]]] = None
+        management_data: Optional[List[Dict[str, Any]]] = None,
+        tracer: Optional[AutoTracer] = None
     ) -> PipelineResult:
         """
         Execute the management reporting workflow.
+        
+        Args:
+            context: Shared context manager
+            llm_config: LLM configuration
+            management_data: Management data list
+            tracer: BitPulse AutoTracer for tracing LLM calls
         """
         result = self._start_execution()
         
@@ -46,9 +47,16 @@ class ManagementWorkflow(BasePipeline):
             # Build the multi-agent workflow
             workflow = self._build_workflow(management_data)
             
-            # Execute workflow
+            # Execute workflow with tracing
             executor = Executor(llm_config, timeout_seconds=self.timeout_seconds)
-            exec_result = executor.execute(workflow)
+            
+            if tracer:
+                # Use traced executor
+                traced_executor = tracer.wrap_executor(executor, llm_config)
+                exec_result = await traced_executor.execute(workflow)
+            else:
+                # Fallback to sync execution
+                exec_result = executor.execute(workflow)
             
             if exec_result.is_success():
                 outputs = exec_result.get_all_node_outputs()
@@ -66,7 +74,7 @@ class ManagementWorkflow(BasePipeline):
                 if context:
                     context.record_agent_output("management_generator", final_content)
                 
-                print(f"  ✅ Management reporting generated ({len(management_data)} personnel)")
+                print(f"  [OK] Management reporting generated ({len(management_data)} personnel)")
             else:
                 result.add_error("Management workflow execution failed")
                 

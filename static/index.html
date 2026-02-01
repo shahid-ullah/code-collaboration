@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="/static/style.css">
     <!-- Mammoth.js for converting DOCX to HTML -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <!-- html2pdf.js for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- docx.js for creating DOCX files -->
+    <script src="https://unpkg.com/docx@8.2.4/build/index.umd.js"></script>
 </head>
 
 <body>
@@ -57,6 +61,19 @@
                 </div>
             </div>
 
+            <!-- Edit Mode Section -->
+            <div class="sidebar-section" id="editModeSection" style="display: none;">
+                <h3>✏️ Edit Mode</h3>
+                <div class="edit-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="editToggle" onchange="toggleEditMode()">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="editModeLabel">View Only</span>
+                </div>
+                <p class="edit-hint" id="editHint">Enable to edit the document</p>
+            </div>
+
             <!-- Actions -->
             <div class="sidebar-section" id="actionsSection" style="display: none;">
                 <h3>Actions</h3>
@@ -69,8 +86,29 @@
                         </svg>
                         Download DOCX
                     </button>
-                    <p class="action-hint">Open in Microsoft Word to edit</p>
+                    <button class="btn-action btn-editor" onclick="openInEditor()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                        Open Full Editor
+                    </button>
                 </div>
+            </div>
+            
+            <!-- Quick Access to Viewer -->
+            <div class="sidebar-section">
+                <h3>📄 Document Viewer</h3>
+                <a href="/viewer" class="btn-viewer-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    Open Document Viewer
+                </a>
+                <p class="action-hint">View, edit & export any DOCX file</p>
             </div>
         </aside>
 
@@ -80,14 +118,36 @@
             <div class="toolbar" id="toolbar">
                 <div class="toolbar-group">
                     <span class="toolbar-title">Document Preview</span>
-                    <span class="toolbar-hint">(For exact formatting, open in Microsoft Word)</span>
+                    <span class="toolbar-hint" id="toolbarHint">(Generate a document to preview)</span>
                 </div>
+                
+                <!-- Formatting Tools (shown in edit mode) -->
+                <div class="toolbar-group formatting-tools" id="formattingTools" style="display: none;">
+                    <button class="format-btn" onclick="formatText('bold')" title="Bold (Ctrl+B)">
+                        <strong>B</strong>
+                    </button>
+                    <button class="format-btn" onclick="formatText('italic')" title="Italic (Ctrl+I)">
+                        <em>I</em>
+                    </button>
+                    <button class="format-btn" onclick="formatText('underline')" title="Underline (Ctrl+U)">
+                        <u>U</u>
+                    </button>
+                    <div class="toolbar-separator"></div>
+                    <select class="format-select" id="headingSelect" onchange="changeHeading()">
+                        <option value="">Heading</option>
+                        <option value="p">Normal</option>
+                        <option value="h1">H1</option>
+                        <option value="h2">H2</option>
+                        <option value="h3">H3</option>
+                    </select>
+                </div>
+                
                 <div class="toolbar-group">
                     <button class="toolbar-btn" onclick="zoomOut()" title="Zoom Out">−</button>
                     <span class="zoom-level" id="zoomLevel">100%</span>
                     <button class="toolbar-btn" onclick="zoomIn()" title="Zoom In">+</button>
                     <div class="toolbar-separator"></div>
-                    <button class="toolbar-btn btn-download-toolbar" onclick="downloadDocument()" title="Download DOCX">
+                    <button class="toolbar-btn btn-download-toolbar" onclick="downloadDocument()" title="Download DOCX" id="toolbarDownload" style="display: none;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>

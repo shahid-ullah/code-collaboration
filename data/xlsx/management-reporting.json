@@ -1,0 +1,18 @@
+{
+  "Table_2": "Management reporting overview",
+  "comment_on_this_table": "@Donnering: Please review the data from FY 2023 and adjust them in case of changes.",
+  "management_personnel": [
+    {
+      "Name, title and position of key local management personnel": "Dummy Müller – CEO",
+      "Individual to whom the local management personnel reports": "Dummy Hao – Chairman of the Supervisory Board; Dummy Qiu – Deputy Chairman of the Supervisory Board",
+      "Country of the legal entity of the individuals to whom local management personnel reports": "China",
+      "Remarks": ""
+    },
+    {
+      "Name, title and position of key local management personnel": "Dummy Silva – CFO",
+      "Individual to whom the local management personnel reports": "Dummy Müller – CEO",
+      "Country of the legal entity of the individuals to whom local management personnel reports": "Germany",
+      "Remarks": "Resigned as of March 7th 2025. He is replaced by Dummy Baldassi (CFO), as of April 1st 2025."
+    }
+  ]
+}

@@ -1,6 +1,4 @@
-"""
-Excel Parser Tool - Parse and extract data from Excel files.
-"""
+
 
 import json
 from pathlib import Path

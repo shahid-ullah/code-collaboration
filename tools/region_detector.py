@@ -1,6 +1,4 @@
-"""
-Region Detector Tool - Detect geographic regions from country names.
-"""
+
 
 from typing import Dict, List, Any, Optional
 from graphbit import tool

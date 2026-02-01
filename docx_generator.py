@@ -36,7 +36,7 @@ IC_TRANSACTION_SUMMARY_PATH = os.path.join(BASE_DIR, "output/ic-transaction-summ
 
 # Font settings
 FONT_NAME = "Times New Roman"
-FONT_SIZE = Pt(11)
+FONT_SIZE = Pt(12)
 
 # EUR to USD conversion rate
 EUR_TO_USD = 1.08
@@ -414,24 +414,84 @@ REGION_MARKET_NAMES = {
 
 
 def get_regions_for_transaction_type(quantile_data, trans_type):
-    """Get all regions that have data for a given transaction type."""
+    """Get all regions that have data for a given transaction type.
+    
+    The quantile_data format is:
+    {
+        "A1 - Contract Manufacturing": {
+            "regions": {
+                "pan-European": {...},
+                "Pan-Asian-Pacific": {...}
+            }
+        }
+    }
+    """
     regions = []
-    statistics = quantile_data.get("statistics", [])
-    for stat in statistics:
-        if stat.get("Transaction_Type") == trans_type:
-            region = stat.get("Region", "")
-            if region and region not in regions:
-                regions.append(region)
+    # Find the key that starts with the transaction type (e.g., "A1 - ")
+    for key, value in quantile_data.items():
+        if key.startswith(f"{trans_type} - ") or key.startswith(f"{trans_type.upper()} - "):
+            if isinstance(value, dict) and "regions" in value:
+                regions = list(value["regions"].keys())
+            break
     return regions
 
 
 def get_quantile_stats_by_region(quantile_data, trans_type, region):
-    """Get quantile statistics for a transaction type and region name."""
-    statistics = quantile_data.get("statistics", [])
-    for stat in statistics:
-        if stat.get("Transaction_Type") == trans_type and stat.get("Region") == region:
-            return stat
+    """Get quantile statistics for a transaction type and region name.
+    
+    The quantile_data format is:
+    {
+        "A1 - Contract Manufacturing": {
+            "regions": {
+                "pan-European": {
+                    "minimum": 254002723.18,
+                    "lower_quartile": 263122608.51,
+                    "median": 272242493.84,
+                    "upper_quartile": 281362379.17,
+                    "maximum": 290482264.50,
+                    "count": 2
+                }
+            }
+        }
+    }
+    """
+    # Find the key that starts with the transaction type
+    for key, value in quantile_data.items():
+        if key.startswith(f"{trans_type} - ") or key.startswith(f"{trans_type.upper()} - "):
+            if isinstance(value, dict) and "regions" in value:
+                region_data = value["regions"].get(region, {})
+                if region_data:
+                    # Map lowercase keys to the expected format
+                    return {
+                        "Minimum": region_data.get("minimum", 0),
+                        "Lower_Quartile": region_data.get("lower_quartile", 0),
+                        "Median": region_data.get("median", 0),
+                        "Upper_Quartile": region_data.get("upper_quartile", 0),
+                        "Maximum": region_data.get("maximum", 0),
+                        "Count": region_data.get("count", 0)
+                    }
+            break
     return {}
+
+
+def is_region_stats_all_zero(stats):
+    """
+    Check if all quantile values in a region's stats are zero.
+    Returns True if all values are zero (or missing), False otherwise.
+    """
+    if not stats:
+        return True
+    
+    values_to_check = [
+        stats.get("Minimum", 0),
+        stats.get("Lower_Quartile", 0),
+        stats.get("Median", 0),
+        stats.get("Upper_Quartile", 0),
+        stats.get("Maximum", 0),
+        stats.get("Count", 0)
+    ]
+    
+    return all(v == 0 or v == 0.0 for v in values_to_check)
 
 
 def create_region_section(doc, region, stats, financial_year, insert_after_element):
@@ -513,6 +573,7 @@ def create_region_sections_for_transaction(doc, quantile_data, trans_type, place
     """
     Find placeholder and replace with region sections for all regions in transaction type.
     Each region gets: Heading 4 + paragraph template + statistics table.
+    Skips regions where all quantile values are zero.
     """
     for i, paragraph in enumerate(doc.paragraphs):
         if placeholder in paragraph.text:
@@ -526,16 +587,18 @@ def create_region_sections_for_transaction(doc, quantile_data, trans_type, place
                 paragraph.add_run(f"No data available for transaction type {trans_type}")
                 return 0
             
-            # Insert sections for each region
+            # Insert sections for each region (skip regions with all-zero values)
             current_element = paragraph._element
+            created_count = 0
             for region in regions:
                 stats = get_quantile_stats_by_region(quantile_data, trans_type, region)
-                if stats:
+                if stats and not is_region_stats_all_zero(stats):
                     current_element = create_region_section(
                         doc, region, stats, financial_year, current_element
                     )
+                    created_count += 1
             
-            return len(regions)
+            return created_count
     return 0
 
 
@@ -599,11 +662,25 @@ def insert_transaction_summary(doc, summary_text, placeholder):
 
 
 def get_quantile_stats(quantile_data, trans_type, region_code):
-    """Get quantile statistics for a transaction type and region."""
-    statistics = quantile_data.get("statistics", [])
-    for stat in statistics:
-        if stat.get("Transaction_Type") == trans_type and stat.get("Region_Code") == region_code:
-            return stat
+    """Get quantile statistics for a transaction type and region.
+    
+    Uses the new JSON format with nested regions.
+    """
+    # Find the key that starts with the transaction type
+    for key, value in quantile_data.items():
+        if key.startswith(f"{trans_type} - ") or key.startswith(f"{trans_type.upper()} - "):
+            if isinstance(value, dict) and "regions" in value:
+                region_data = value["regions"].get(region_code, {})
+                if region_data:
+                    return {
+                        "Minimum": region_data.get("minimum", 0),
+                        "Lower_Quartile": region_data.get("lower_quartile", 0),
+                        "Median": region_data.get("median", 0),
+                        "Upper_Quartile": region_data.get("upper_quartile", 0),
+                        "Maximum": region_data.get("maximum", 0),
+                        "Count": region_data.get("count", 0)
+                    }
+            break
     return {}
 
 
@@ -628,14 +705,24 @@ def is_transaction_heading(text):
     """
     Check if paragraph text is a transaction type heading.
     Format: 'B1 - Limited Risk Distribution' or 'E1 - Cash Pooling'
+    Also handles numbered format: '8. D9 - Business Support Services'
     Returns transaction type if match, None otherwise.
     """
     import re
-    # Pattern: Transaction type (letter + number) followed by dash and description
-    pattern = r'^([A-Z]\d+)\s*[-–—]\s*.+'
-    match = re.match(pattern, text.strip(), re.IGNORECASE)
+    # Pattern 1: Transaction type (letter + number) followed by dash and description
+    # e.g., "B1 - Limited Risk Distribution"
+    pattern1 = r'^([A-Z]\d+)\s*[-–—]\s*.+'
+    match = re.match(pattern1, text.strip(), re.IGNORECASE)
     if match:
         return match.group(1).upper()
+    
+    # Pattern 2: Numbered section with transaction type
+    # e.g., "8. D9 - Business Support Services"
+    pattern2 = r'^\d+\.\s*([A-Z]\d+)\s*[-–—]\s*.+'
+    match = re.match(pattern2, text.strip(), re.IGNORECASE)
+    if match:
+        return match.group(1).upper()
+    
     return None
 
 
@@ -643,8 +730,8 @@ def delete_unused_transaction_sections(doc, valid_transaction_types):
     """
     Delete entire sections for transaction types not in valid_transaction_types.
     
-    A section starts with a heading like 'B1 - Limited Risk Distribution' and includes
-    all content until the next transaction heading or section heading.
+    A section starts with a heading like '8. D9 - Business Support Services' and includes
+    all content until the next transaction heading.
     
     Returns count of deleted sections.
     """
@@ -654,6 +741,7 @@ def delete_unused_transaction_sections(doc, valid_transaction_types):
     
     in_deleted_section = False
     current_deleted_type = None
+    current_section_number = None
     
     # First pass: identify paragraphs and tables to delete
     i = 0
@@ -677,6 +765,9 @@ def delete_unused_transaction_sections(doc, valid_transaction_types):
                     # Start deleting this section
                     in_deleted_section = True
                     current_deleted_type = trans_type
+                    # Extract the section number (e.g., "8" from "8. D9 - ...")
+                    section_match = re.match(r'^(\d+)\.', text)
+                    current_section_number = section_match.group(1) if section_match else None
                     paragraphs_to_delete.append(element)
                 else:
                     # Valid transaction type, stop deleting
@@ -684,16 +775,26 @@ def delete_unused_transaction_sections(doc, valid_transaction_types):
                         deleted_count += 1
                     in_deleted_section = False
                     current_deleted_type = None
+                    current_section_number = None
             else:
                 # Not a transaction heading
                 if in_deleted_section:
-                    # Check if we hit another main heading (like numbered section)
-                    # Pattern: starts with number like "4." or "5.1"
-                    if re.match(r'^\d+\.', text):
-                        # This is a main section heading, stop deleting
-                        deleted_count += 1
-                        in_deleted_section = False
-                        current_deleted_type = None
+                    # Check if we hit a NEW main section (different number prefix)
+                    # Only stop if it's a different main section number
+                    section_match = re.match(r'^(\d+)\.', text)
+                    if section_match and current_section_number:
+                        new_section_num = section_match.group(1)
+                        # Stop only if this is a different main section (not a subsection)
+                        # Subsections like "8.1", "8.2" share the same first number as "8. D9 - ..."
+                        if new_section_num != current_section_number:
+                            # This is a new main section, stop deleting
+                            deleted_count += 1
+                            in_deleted_section = False
+                            current_deleted_type = None
+                            current_section_number = None
+                        else:
+                            # Same section number (subsection), continue deleting
+                            paragraphs_to_delete.append(element)
                     else:
                         paragraphs_to_delete.append(element)
         
@@ -736,7 +837,7 @@ def main():
     details_table = load_json(DETAILS_TABLE_PATH)
     quantile_data = load_json(QUANTILE_BY_REGION_PATH)
     transaction_summary = load_json(IC_TRANSACTION_SUMMARY_PATH)
-    print("   ✓ All JSON files loaded successfully")
+    print("   - All JSON files loaded successfully")
     
     # Extract values for text placeholders
     company_name = description_entity.get("Company name", "")
@@ -754,7 +855,7 @@ def main():
     # Load template
     print("\n[2/9] Loading DOCX template...")
     doc = Document(TEMPLATE_PATH)
-    print(f"   ✓ Template loaded: {TEMPLATE_PATH}")
+    print(f"   - Template loaded: {TEMPLATE_PATH}")
     
     # Text placeholder replacements
     print("\n[3/9] Replacing text placeholders...")
@@ -770,7 +871,7 @@ def main():
     
     for placeholder, value in text_replacements.items():
         if replace_text_in_document(doc, placeholder, value):
-            print(f"   ✓ Replaced: {placeholder}")
+            print(f"   - Replaced: {placeholder}")
         else:
             print(f"   - Not found: {placeholder}")
     
@@ -780,26 +881,26 @@ def main():
     # Management structure
     management_text = management_content.get("content", "")
     if replace_text_in_document(doc, "[paste-local-management-structure]", management_text):
-        print("   ✓ Replaced: [paste-local-management-structure]")
+        print("   - Replaced: [paste-local-management-structure]")
     else:
         print("   - Not found: [paste-local-management-structure]")
     
     # Description business
     description_text = entity_content.get("content", "")
     if replace_text_in_document(doc, "[paste-description-business]", description_text):
-        print("   ✓ Replaced: [paste-description-business]")
+        print("   - Replaced: [paste-description-business]")
     else:
         print("   - Not found: [paste-description-business]")
     
     # Local business strategy
     if replace_text_in_document(doc, "[paste-local-business-strategy]", local_business_strategy):
-        print("   ✓ Replaced: [paste-local-business-strategy]")
+        print("   - Replaced: [paste-local-business-strategy]")
     else:
         print("   - Not found: [paste-local-business-strategy]")
     
     # Intangibles transfer / Significant changes
     if replace_text_in_document(doc, "[paste-intangibles-transfer]", significant_changes):
-        print("   ✓ Replaced: [paste-intangibles-transfer]")
+        print("   - Replaced: [paste-intangibles-transfer]")
     else:
         print("   - Not found: [paste-intangibles-transfer]")
     
@@ -814,7 +915,7 @@ def main():
     # Join as bullet list text
     transaction_text = "\n".join([f"• {item}" for item in transaction_list])
     if replace_text_in_document(doc, "[paste-all-transaction-type-description]", transaction_text):
-        print(f"   ✓ Added {len(transaction_list)} transaction types")
+        print(f"   - Added {len(transaction_list)} transaction types")
     else:
         print("   - Not found: [paste-all-transaction-type-description]")
     
@@ -824,26 +925,26 @@ def main():
     # A1 table
     a1_transactions = get_transactions_by_type(supplier_recip, "A1")
     if create_supplier_recip_table(doc, a1_transactions, "[paste-a1-supplier-recip-table]"):
-        print(f"   ✓ A1 table created with {len(a1_transactions)} rows")
+        print(f"   - A1 table created with {len(a1_transactions)} rows")
     else:
         print("   - Not found: [paste-a1-supplier-recip-table]")
 
     b1_transactions = get_transactions_by_type(supplier_recip, "B1")
     if create_supplier_recip_table(doc, b1_transactions, "[paste-b1-supplier-recip-table]"):
-        print(f"   ✓ B1 table created with {len(b1_transactions)} rows")
+        print(f"   - B1 table created with {len(b1_transactions)} rows")
     else:
         print("   - Not found: [paste-b1-supplier-recip-table]")
     # D9 table
     d9_transactions = get_transactions_by_type(supplier_recip, "D9")
-    if create_supplier_recip_table(doc, d9_transactions, "[paste-suppiler-recip-d1]"):
-        print(f"   ✓ D9 table created with {len(d9_transactions)} rows")
+    if create_supplier_recip_table(doc, d9_transactions, "[paste-suppiler-recip-d9]"):
+        print(f"   - D9 table created with {len(d9_transactions)} rows")
     else:
-        print("   - Not found: [paste-suppiler-recip-d1]")
+        print("   - Not found: [paste-suppiler-recip-d9]")
     
     # E1 table
     e1_transactions = get_transactions_by_type(supplier_recip, "E1")
     if create_supplier_recip_table(doc, e1_transactions, "[paste-supplier-recip-e1]"):
-        print(f"   ✓ E1 table created with {len(e1_transactions)} rows")
+        print(f"   - E1 table created with {len(e1_transactions)} rows")
     else:
         print("   - Not found: [paste-supplier-recip-e1]")
     
@@ -853,28 +954,28 @@ def main():
     # A1 details
     a1_details = get_details_by_type(details_table, "A1")
     if create_details_table(doc, a1_details, "[paste-a1-details-table]"):
-        print(f"   ✓ A1 details table created with {len(a1_details)} rows")
+        print(f"   - A1 details table created with {len(a1_details)} rows")
     else:
         print("   - Not found: [paste-a1-details-table]")
     
     # B1 details
     b1_details = get_details_by_type(details_table, "B1")
     if create_details_table(doc, b1_details, "[paste-b2-details-table]"):
-        print(f"   ✓ B1 details table created with {len(b1_details)} rows")
+        print(f"   - B1 details table created with {len(b1_details)} rows")
     else:
         print("   - Not found: [paste-b2-details-table]")
     
     # D9 details
     d9_details = get_details_by_type(details_table, "D9")
-    if create_details_table(doc, d9_details, "[paste-details-table-d1]"):
-        print(f"   ✓ D9 details table created with {len(d9_details)} rows")
+    if create_details_table(doc, d9_details, "[paste-details-table-d9]"):
+        print(f"   - D9 details table created with {len(d9_details)} rows")
     else:
-        print("   - Not found: [paste-details-table-d1]")
+        print("   - Not found: [paste-details-table-d9]")
     
     # E1 details
     e1_details = get_details_by_type(details_table, "E1")
     if create_details_table(doc, e1_details, "[paste-details-table-e1]"):
-        print(f"   ✓ E1 details table created with {len(e1_details)} rows")
+        print(f"   - E1 details table created with {len(e1_details)} rows")
     else:
         print("   - Not found: [paste-details-table-e1]")
     
@@ -888,7 +989,7 @@ def main():
         placeholder = f"[paste-summary-{trans_type.lower()}]"
         summary_text = get_transaction_summary_by_type(transaction_summary, trans_type)
         if insert_transaction_summary(doc, summary_text, placeholder):
-            print(f"   ✓ {trans_type} summary added")
+            print(f"   - {trans_type} summary added")
         else:
             print(f"   - Not found: {placeholder}")
     
@@ -898,35 +999,51 @@ def main():
     print(f"   Valid types: {sorted(valid_types)}")
     deleted_sections, deleted_elements = delete_unused_transaction_sections(doc, valid_types)
     if deleted_sections > 0:
-        print(f"   ✓ Deleted {deleted_sections} unused transaction section(s) ({deleted_elements} elements)")
+        print(f"   - Deleted {deleted_sections} unused transaction section(s) ({deleted_elements} elements)")
     else:
         print("   - No unused transaction sections found")
     
     # E1 Quantile Tables
     print("\n[9/9] Creating E1 quantile tables...")
     
-    # Get E1 statistics (combine all regions for E1)
+    # Get E1 statistics from the new format
     e1_stats = {}
     if quantile_data:
-        for stat in quantile_data.get("statistics", []):
-            if stat.get("Transaction_Type") == "E1":
-                # Use first found or aggregate
-                if not e1_stats:
-                    e1_stats = stat
-                else:
-                    # Aggregate: keep track of all values
-                    pass
+        # Find E1 key in quantile_data (e.g., "E1 - Cash Pooling")
+        for key, value in quantile_data.items():
+            if key.startswith("E1 - ") or key.startswith("E1 -"):
+                if isinstance(value, dict) and "regions" in value:
+                    # Get first region's stats or aggregate
+                    regions = value["regions"]
+                    if regions:
+                        first_region = list(regions.keys())[0]
+                        region_data = regions[first_region]
+                        e1_stats = {
+                            "Count": region_data.get("count", 0),
+                            "Minimum": region_data.get("minimum", 0),
+                            "Lower_Quartile": region_data.get("lower_quartile", 0),
+                            "Median": region_data.get("median", 0),
+                            "Upper_Quartile": region_data.get("upper_quartile", 0),
+                            "Maximum": region_data.get("maximum", 0),
+                            # USD conversions
+                            "Minimum_USD": region_data.get("minimum", 0) * EUR_TO_USD,
+                            "Lower_Quartile_USD": region_data.get("lower_quartile", 0) * EUR_TO_USD,
+                            "Median_USD": region_data.get("median", 0) * EUR_TO_USD,
+                            "Upper_Quartile_USD": region_data.get("upper_quartile", 0) * EUR_TO_USD,
+                            "Maximum_USD": region_data.get("maximum", 0) * EUR_TO_USD
+                        }
+                break
     
     if e1_stats:
         # EUR table
         if create_e1_quantile_table(doc, e1_stats, "[paste-e1-quantile-eur]", "EUR"):
-            print("   ✓ E1 quantile table (EUR) created")
+            print("   - E1 quantile table (EUR) created")
         else:
             print("   - Not found: [paste-e1-quantile-eur]")
         
         # USD table
         if create_e1_quantile_table(doc, e1_stats, "[paste-e1-quantile-usd]", "USD"):
-            print("   ✓ E1 quantile table (USD) created")
+            print("   - E1 quantile table (USD) created")
         else:
             print("   - Not found: [paste-e1-quantile-usd]")
     else:
@@ -935,8 +1052,9 @@ def main():
     # Region and Table sections for each transaction type
     print("\n[10/10] Creating region sections with tables...")
     if quantile_data:
-        # Define all transaction types that may have region sections
-        trans_types_for_regions = ["A1", "B1", "C1", "C2", "D1", "D9", "D10", "E1", "E2", "F1", "F2", "F3", "F4"]
+        # Dynamically get transaction types from unique_transactions
+        trans_types_for_regions = [trans.get("Transaction Type", "").upper() for trans in unique_transactions if trans.get("Transaction Type")]
+        print(f"   Transaction types for regions: {trans_types_for_regions}")
         
         for trans_type in trans_types_for_regions:
             placeholder = f"[paste-region-and-table-{trans_type.lower()}]"
@@ -944,7 +1062,9 @@ def main():
                 doc, quantile_data, trans_type, placeholder, financial_year
             )
             if count > 0:
-                print(f"   ✓ {trans_type}: Created {count} region section(s)")
+                print(f"   - {trans_type}: Created {count} region section(s)")
+            else:
+                print(f"   - {trans_type}: No regions found or placeholder missing")
     else:
         print("   - No quantile data found")
     
@@ -952,7 +1072,7 @@ def main():
     print("\n[11/11] Adding Table of Contents...")
     try:
         # add_table_of_contents(doc)
-        print("   ✓ Table of Contents added")
+        print("   - Table of Contents added")
     except Exception as e:
         print(f"   - TOC error: {e}")
     
@@ -960,7 +1080,7 @@ def main():
     print("\n[12/12] Adding page numbers...")
     try:
         add_page_numbers(doc)
-        print("   ✓ Page numbers added to footer")
+        print("   - Page numbers added to footer")
     except Exception as e:
         print(f"   - Page number error: {e}")
     
@@ -968,7 +1088,7 @@ def main():
     print("\n" + "=" * 60)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     doc.save(OUTPUT_PATH)
-    print(f"✓ Document saved successfully: {OUTPUT_PATH}")
+    print(f"- Document saved successfully: {OUTPUT_PATH}")
     print("=" * 60)
 
 

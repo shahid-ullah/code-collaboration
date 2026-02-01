@@ -1,15 +1,8 @@
-"""
-Transaction Workflow - Multi-agent workflow for transaction documentation.
 
-Workflow Structure:
-1. Summary Generator Agent - Creates transaction type summaries
-2. Content Generator Agent - Generates detailed documentation
-3. Region Analyzer Agent - Analyzes geographic distribution
-4. Quality Validator Agent - Validates all outputs
-"""
 
 from typing import Dict, Any, List, Optional
 from graphbit import Workflow, Node, Executor, LlmConfig
+from bitpulse import AutoTracer
 
 from core.pipeline import BasePipeline, PipelineResult, PipelineStatus
 from core.memory import ContextManager
@@ -27,14 +20,21 @@ class TransactionWorkflow(BasePipeline):
         super().__init__("Transaction Documentation Workflow")
         self.timeout_seconds = timeout_seconds
     
-    def execute(
+    async def execute(
         self,
         context: Optional[ContextManager] = None,
         llm_config: Optional[LlmConfig] = None,
-        grouped_transactions: Optional[Dict[str, List[Dict[str, Any]]]] = None
+        grouped_transactions: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+        tracer: Optional[AutoTracer] = None
     ) -> PipelineResult:
         """
         Execute the transaction documentation workflow.
+        
+        Args:
+            context: Shared context manager
+            llm_config: LLM configuration
+            grouped_transactions: Transactions grouped by type
+            tracer: BitPulse AutoTracer for tracing LLM calls
         """
         result = self._start_execution()
         
@@ -55,11 +55,11 @@ class TransactionWorkflow(BasePipeline):
                 description = transactions[0].get('Transaction description', 'Unknown') if transactions else 'Unknown'
                 type_key = f"{txn_type} - {description}"
                 
-                print(f"  → Processing {type_key}...")
+                print(f"  > Processing {type_key}...")
                 
                 # Generate summary for this transaction type
-                summary = self._generate_transaction_summary(
-                    txn_type, description, transactions, llm_config
+                summary = await self._generate_transaction_summary(
+                    txn_type, description, transactions, llm_config, tracer
                 )
                 
                 if summary:
@@ -77,19 +77,20 @@ class TransactionWorkflow(BasePipeline):
             if context:
                 context.record_agent_output("transaction_summaries", str(summaries))
             
-            print(f"  ✅ Transaction documentation generated ({len(grouped_transactions)} types)")
+            print(f"  [OK] Transaction documentation generated ({len(grouped_transactions)} types)")
             
         except Exception as e:
             self._handle_error(e, "Transaction workflow execution")
         
         return self._end_execution()
     
-    def _generate_transaction_summary(
+    async def _generate_transaction_summary(
         self,
         txn_type: str,
         description: str,
         transactions: List[Dict[str, Any]],
-        llm_config: LlmConfig
+        llm_config: LlmConfig,
+        tracer: Optional[AutoTracer] = None
     ) -> str:
         """Generate summary for a single transaction type using multi-agent workflow."""
         
@@ -109,7 +110,7 @@ class TransactionWorkflow(BasePipeline):
             except (ValueError, TypeError):
                 pass
             
-            entry_str = f"- {provider} ({provider_country}) → {recipient} ({recipient_country}): EUR {float(volume_eur):,.0f}"
+            entry_str = f"- {provider} ({provider_country}) -> {recipient} ({recipient_country}): EUR {float(volume_eur):,.0f}"
             transaction_entries.append(entry_str)
         
         transactions_text = "\n".join(transaction_entries)
@@ -152,9 +153,16 @@ Write in formal, professional language suitable for transfer pricing documentati
         workflow.add_node(summary_agent)
         workflow.validate()
         
-        # Execute
+        # Execute workflow with tracing
         executor = Executor(llm_config, timeout_seconds=self.timeout_seconds)
-        result = executor.execute(workflow)
+        
+        if tracer:
+            # Use traced executor
+            traced_executor = tracer.wrap_executor(executor, llm_config)
+            result = await traced_executor.execute(workflow)
+        else:
+            # Fallback to sync execution
+            result = executor.execute(workflow)
         
         if result.is_success():
             outputs = result.get_all_node_outputs()
@@ -212,7 +220,7 @@ Write in formal, professional language suitable for transfer pricing documentati
                         region_info = get_region_summary(transactions)
                         regions_mapping[type_key] = list(region_info.get("regions", {}).keys())
                         
-                        print(f"  ✅ {type_key}")
+                        print(f"  [OK] {type_key}")
                     except Exception as e:
                         result.add_warning(f"Failed to process {type_key}: {str(e)}")
             

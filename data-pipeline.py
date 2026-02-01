@@ -70,7 +70,7 @@ class ExcelToJsonConverter:
             engine = 'openpyxl' if self.excel_file_path.suffix == '.xlsx' else None
             sheets_dict = pd.read_excel(self.excel_file_path, sheet_name=None, engine=engine)
             
-            print(f"✓ Loaded {len(sheets_dict)} sheet(s) from {self.excel_file_path.name}")
+            print(f"- Loaded {len(sheets_dict)} sheet(s) from {self.excel_file_path.name}")
             for sheet_name, df in sheets_dict.items():
                 print(f"  - '{sheet_name}': {len(df)} rows × {len(df.columns)} columns")
             
@@ -96,7 +96,7 @@ class ExcelToJsonConverter:
         # Convert to list of dictionaries (records format)
         json_data = df_clean.to_dict(orient='records')
         
-        print(f"  ✓ Converted '{sheet_name}': {len(json_data)} records")
+        print(f"  - Converted '{sheet_name}': {len(json_data)} records")
         
         return json_data
 
@@ -125,7 +125,7 @@ class ExcelToJsonConverter:
         with open(json_filepath, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
         
-        print(f"  ✓ Saved: {json_filepath.name}")
+        print(f"  - Saved: {json_filepath.name}")
         
         return str(json_filepath)
 
@@ -157,7 +157,7 @@ class ExcelToJsonConverter:
             json_filepath = self.save_json_file(json_data, sheet_name)
             json_files.append(json_filepath)
         
-        print(f"\n✓ Conversion completed: {len(json_files)} JSON file(s) created")
+        print(f"\n- Conversion completed: {len(json_files)} JSON file(s) created")
         return json_files
 
 
@@ -231,6 +231,13 @@ class JsonDataCleaner:
     def parse_contract_string(contract_str: str) -> List[Dict[str, str]]:
         """
         Parse contract string(s) into structured format.
+        
+        Contract format: #NUMBER_..._TRANSACTION_ABBRV_ENTITY1_ENTITY2_YEAR
+        Parsing from the end:
+        - -1: Year of Contract
+        - -2: Entity 2
+        - -3: Entity 1
+        - -4: Transaction abbreviation (may contain dots, extract last part after dot)
 
         Args:
             contract_str: Contract string (may contain multiple contracts separated by newlines)
@@ -276,14 +283,14 @@ class JsonDataCleaner:
                             name_of_contract = contract_with_hash[:second_underscore]
                 contract_dict["Name of Contract"] = name_of_contract
             
-            # Extract entities
+            # Parse from the end: -1 is year, -2 is entity 2, -3 is entity 1, -4 is transaction_abbrv
             if len(parts) >= 4:
-                contract_dict["Entity 1"] = parts[2]
-                contract_dict["Entity 2"] = parts[3]
-            
-            # Extract year
-            if len(parts) >= 5:
-                contract_dict["Year of Contract"] = parts[4]
+                # Year is at position -1
+                contract_dict["Year of Contract"] = parts[-1]
+                # Entity 2 is at position -2
+                contract_dict["Entity 2"] = parts[-2]
+                # Entity 1 is at position -3
+                contract_dict["Entity 1"] = parts[-3]
             
             contracts.append(contract_dict)
         
@@ -500,7 +507,7 @@ class JsonDataCleaner:
         elif table_type == "appendix_a":
             return self.clean_appendix_a_transactions()
         else:
-            print(f"⚠ Warning: Could not detect table type for {self.json_file_path.name}")
+            print(f"WARNING: Warning: Could not detect table type for {self.json_file_path.name}")
             return {"raw_data": self.raw_data}
 
     def save_cleaned_data(self, output_path: Optional[str] = None, output_dir: Optional[str] = None) -> Tuple[str, str]:
@@ -544,7 +551,7 @@ class JsonDataCleaner:
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(cleaned_data, f, ensure_ascii=False, indent=2)
         
-        print(f"  ✓ Cleaned: {output_file.name}")
+        print(f"  - Cleaned: {output_file.name}")
         
         return str(output_file), table_type
 
@@ -572,7 +579,7 @@ def clean_json_files(json_file_paths: List[str], output_dir: Optional[str] = Non
         cleaned_file, table_type = cleaner.save_cleaned_data(output_dir=output_dir)
         cleaned_files[table_type] = cleaned_file
     
-    print(f"\n✓ Cleaned {len(cleaned_files)} file(s) successfully")
+    print(f"\n- Cleaned {len(cleaned_files)} file(s) successfully")
     
     return cleaned_files
 
@@ -605,26 +612,49 @@ class TransactionExtractor:
     @staticmethod
     def extract_transaction_abbrv(contract: str) -> str:
         """
-        Extract the abbreviation from the Contract field.
-        Finds the substring after the 3rd "." and takes letters until next "." or "_"
+        Extract the transaction abbreviation from the Contract field.
+        The transaction_abbrv is at position -4 when split by underscore.
+        If the -4 part contains dots, extract the last segment after the last dot.
 
         Args:
-            contract: Contract string
+            contract: Contract string (e.g., "#304_A1_CM_DWES_DWDE_2023" or "#44_6.100.A1.CM_DWCS_DWDE_2016")
 
         Returns:
-            Transaction abbreviation
+            Transaction abbreviation (e.g., "CM")
         """
         if not contract:
             return ''
         
-        parts = contract.split('.')
-        if len(parts) > 3:
-            abbrv_part = parts[3]
-            abbrv = re.match(r'([A-Za-z]+)', abbrv_part)
-            if abbrv:
-                return abbrv.group(1)
-            return abbrv_part
-        return ''
+        # Remove # prefix if present
+        if contract.startswith('#'):
+            contract = contract[1:]
+        
+        # Split by underscore
+        parts = contract.split('_')
+        
+        # Need at least 4 parts to have a -4 position
+        if len(parts) < 4:
+            return ''
+        
+        # Get the -4 position (transaction_abbrv)
+        abbrv_part = parts[-4]
+        
+        # If it contains dots, extract the last segment
+        if '.' in abbrv_part:
+            dot_parts = abbrv_part.split('.')
+            # Get the last part and extract only letters
+            last_part = dot_parts[-1]
+            match = re.match(r'([A-Za-z]+)', last_part)
+            if match:
+                return match.group(1)
+            return last_part
+        
+        # Otherwise, extract only letters from the part
+        match = re.match(r'([A-Za-z]+)', abbrv_part)
+        if match:
+            return match.group(1)
+        
+        return abbrv_part
 
     def extract_transactions(self) -> Tuple[List[Dict], List[Dict], List[Dict]]:
         """
@@ -750,9 +780,9 @@ class TransactionExtractor:
             json.dump(agreements, f, indent=2, ensure_ascii=False)
 
         # Print summary
-        print(f"  ✓ unique-transactions.json: {len(unique_transactions)} types")
-        print(f"  ✓ supplier-recip-eur.json: {len(controlled_transactions)} groups")
-        print(f"  ✓ details-table.json: {len(agreements)} groups")
+        print(f"  - unique-transactions.json: {len(unique_transactions)} types")
+        print(f"  - supplier-recip-eur.json: {len(controlled_transactions)} groups")
+        print(f"  - details-table.json: {len(agreements)} groups")
 
         return {k: str(v) for k, v in output_files.items()}
 
@@ -825,9 +855,9 @@ def run_complete_pipeline(
                 print(f"Processing: {Path(ic_transaction_file).name}\n")
                 extractor = TransactionExtractor(ic_transaction_file)
                 result['extracted_files'] = extractor.save_extracted_data(output_dir)
-                print(f"\n✓ Transaction extraction completed")
+                print(f"\n- Transaction extraction completed")
             else:
-                print("⚠ Warning: No IC transaction volumes file found")
+                print("WARNING: Warning: No IC transaction volumes file found")
 
     # Step 4: Clean up raw files if requested
     if not keep_raw_files and result['raw_files']:
@@ -839,9 +869,9 @@ def run_complete_pipeline(
         for raw_file in result['raw_files']:
             try:
                 Path(raw_file).unlink()
-                print(f"  ✓ Deleted: {Path(raw_file).name}")
+                print(f"  - Deleted: {Path(raw_file).name}")
             except Exception as e:
-                print(f"  ⚠ Could not delete {Path(raw_file).name}: {e}")
+                print(f"  WARNING: Could not delete {Path(raw_file).name}: {e}")
         
         result['raw_files'] = []
 
@@ -849,10 +879,10 @@ def run_complete_pipeline(
     print("\n" + "=" * 70)
     print("PIPELINE SUMMARY")
     print("=" * 70)
-    print(f"✓ Cleaned JSON files: {len(result['cleaned_files'])}")
-    print(f"✓ Extracted files: {len(result['extracted_files'])}")
+    print(f"- Cleaned JSON files: {len(result['cleaned_files'])}")
+    print(f"- Extracted files: {len(result['extracted_files'])}")
     if keep_raw_files:
-        print(f"✓ Raw JSON files (kept): {len(result['raw_files'])}")
+        print(f"- Raw JSON files (kept): {len(result['raw_files'])}")
     print("=" * 70 + "\n")
 
     return result
@@ -887,16 +917,16 @@ if __name__ == "__main__":
                 print(f"  • {Path(file).name}")
         
         if pipeline_result['extracted_files']:
-            print("\n📊 Extracted transaction files:")
+            print("\n Extracted transaction files:")
             for name, path in pipeline_result['extracted_files'].items():
                 print(f"  • {Path(path).name}")
         
         print("\n" + "=" * 70)
-        print("✓ PIPELINE COMPLETED SUCCESSFULLY")
+        print("- PIPELINE COMPLETED SUCCESSFULLY")
         print("=" * 70 + "\n")
 
     except Exception as e:
-        print(f"\n❌ ERROR: {str(e)}")
+        print(f"\n[ERROR] ERROR: {str(e)}")
         import traceback
         traceback.print_exc()
         exit(1)

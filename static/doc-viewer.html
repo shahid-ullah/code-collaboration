@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Viewer & Editor</title>
+    <link rel="stylesheet" href="/static/doc-viewer.css">
+    <!-- Mammoth.js for DOCX to HTML conversion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <!-- html2pdf.js for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- docx.js for creating DOCX files -->
+    <script src="https://unpkg.com/docx@8.2.4/build/index.umd.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>📄 Doc Viewer</h2>
+                <button class="btn-toggle-sidebar" onclick="toggleSidebar()" title="Toggle Sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20">
+                        <path d="M3 12h18M3 6h18M3 18h18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- File Section -->
+            <div class="sidebar-section">
+                <h3>📁 Open Document</h3>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept=".docx" hidden>
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Drop DOCX or click to open</p>
+                </div>
+                <div id="fileInfo" class="file-info" style="display: none;">
+                    <span id="fileName" class="file-name"></span>
+                    <button class="btn-remove" onclick="closeDocument()">×</button>
+                </div>
+
+                <!-- Load from Server -->
+                <div class="server-files">
+                    <button class="btn-secondary" onclick="loadServerDocuments()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                        Load from Server
+                    </button>
+                    <select id="serverFileSelect" class="server-select" style="display: none;">
+                        <option value="">Select a document...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Edit Mode Section -->
+            <div class="sidebar-section" id="editModeSection" style="display: none;">
+                <h3>✏️ Edit Mode</h3>
+                <div class="edit-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="editToggle" onchange="toggleEditMode()">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="editModeLabel">View Only</span>
+                </div>
+                <p class="edit-hint" id="editHint">Enable editing to modify the document</p>
+            </div>
+
+            <!-- Download Section -->
+            <div class="sidebar-section" id="downloadSection" style="display: none;">
+                <h3>⬇️ Download</h3>
+                <div class="download-buttons">
+                    <button class="btn-download btn-docx" onclick="downloadOriginal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        Download DOCX
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document Info -->
+            <div class="sidebar-section" id="docInfoPanel" style="display: none;">
+                <h3>ℹ️ Document Info</h3>
+                <div class="doc-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Words:</span>
+                        <span class="stat-value" id="wordCount">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Characters:</span>
+                        <span class="stat-value" id="charCount">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Paragraphs:</span>
+                        <span class="stat-value" id="paraCount">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Tables:</span>
+                        <span class="stat-value" id="tableCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Undo/Redo Section -->
+            <div class="sidebar-section" id="historySection" style="display: none;">
+                <h3>↩️ History</h3>
+                <div class="history-buttons">
+                    <button class="btn-history" onclick="undoEdit()" id="undoBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                            <path d="M3 10h10a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5H3"></path>
+                            <path d="M7 6l-4 4 4 4"></path>
+                        </svg>
+                        Undo
+                    </button>
+                    <button class="btn-history" onclick="redoEdit()" id="redoBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                            <path d="M21 10H11a5 5 0 0 0-5 5v2a5 5 0 0 0 5 5h10"></path>
+                            <path d="M17 6l4 4-4 4"></path>
+                        </svg>
+                        Redo
+                    </button>
+                </div>
+                <p class="changes-indicator" id="changesIndicator" style="display: none;">
+                    ● Unsaved changes
+                </p>
+            </div>
+
+            <!-- Back to Main App -->
+            <div class="sidebar-section sidebar-footer">
+                <a href="/" class="btn-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Generator
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar" id="toolbar">
+                <div class="toolbar-left">
+                    <span class="toolbar-title" id="toolbarTitle">Document Viewer</span>
+                </div>
+                
+                <!-- Formatting Tools (shown in edit mode) -->
+                <div class="toolbar-center" id="formattingTools" style="display: none;">
+                    <div class="toolbar-group">
+                        <button class="format-btn" onclick="formatText('bold')" title="Bold (Ctrl+B)">
+                            <strong>B</strong>
+                        </button>
+                        <button class="format-btn" onclick="formatText('italic')" title="Italic (Ctrl+I)">
+                            <em>I</em>
+                        </button>
+                        <button class="format-btn" onclick="formatText('underline')" title="Underline (Ctrl+U)">
+                            <u>U</u>
+                        </button>
+                        <button class="format-btn" onclick="formatText('strikeThrough')" title="Strikethrough">
+                            <s>S</s>
+                        </button>
+                    </div>
+                    <div class="toolbar-divider"></div>
+                    <div class="toolbar-group">
+                        <select class="format-select" id="fontSizeSelect" onchange="changeFontSize()">
+                            <option value="">Size</option>
+                            <option value="1">8pt</option>
+                            <option value="2">10pt</option>
+                            <option value="3">12pt</option>
+                            <option value="4">14pt</option>
+                            <option value="5">18pt</option>
+                            <option value="6">24pt</option>
+                            <option value="7">36pt</option>
+                        </select>
+                        <select class="format-select" id="headingSelect" onchange="changeHeading()">
+                            <option value="">Heading</option>
+                            <option value="p">Normal</option>
+                            <option value="h1">Heading 1</option>
+                            <option value="h2">Heading 2</option>
+                            <option value="h3">Heading 3</option>
+                            <option value="h4">Heading 4</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-divider"></div>
+                    <div class="toolbar-group">
+                        <button class="format-btn" onclick="formatText('justifyLeft')" title="Align Left">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="12" x2="15" y2="12"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" onclick="formatText('justifyCenter')" title="Align Center">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="6" y1="12" x2="18" y2="12"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" onclick="formatText('justifyRight')" title="Align Right">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="9" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" onclick="formatText('justifyFull')" title="Justify">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="toolbar-divider"></div>
+                    <div class="toolbar-group">
+                        <button class="format-btn" onclick="formatText('insertUnorderedList')" title="Bullet List">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                                <line x1="9" y1="6" x2="20" y2="6"></line>
+                                <line x1="9" y1="12" x2="20" y2="12"></line>
+                                <line x1="9" y1="18" x2="20" y2="18"></line>
+                                <circle cx="4" cy="6" r="2" fill="currentColor"></circle>
+                                <circle cx="4" cy="12" r="2" fill="currentColor"></circle>
+                                <circle cx="4" cy="18" r="2" fill="currentColor"></circle>
+                            </svg>
+                        </button>
+                        <button class="format-btn" onclick="formatText('insertOrderedList')" title="Numbered List">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                                <line x1="10" y1="6" x2="21" y2="6"></line>
+                                <line x1="10" y1="12" x2="21" y2="12"></line>
+                                <line x1="10" y1="18" x2="21" y2="18"></line>
+                                <text x="4" y="8" font-size="8" fill="currentColor">1</text>
+                                <text x="4" y="14" font-size="8" fill="currentColor">2</text>
+                                <text x="4" y="20" font-size="8" fill="currentColor">3</text>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="toolbar-divider"></div>
+                    <div class="toolbar-group">
+                        <input type="color" id="textColorPicker" class="color-picker" title="Text Color" onchange="changeTextColor()">
+                        <input type="color" id="bgColorPicker" class="color-picker" title="Highlight Color" value="#ffff00" onchange="changeHighlightColor()">
+                    </div>
+                </div>
+
+                <div class="toolbar-right">
+                    <button class="toolbar-btn" onclick="zoomOut()" title="Zoom Out">−</button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="toolbar-btn" onclick="zoomIn()" title="Zoom In">+</button>
+                    <div class="toolbar-divider"></div>
+                    <button class="toolbar-btn" onclick="printDocument()" title="Print">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document Viewer -->
+            <div class="document-wrapper" id="documentWrapper">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-content">
+                        <svg class="welcome-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        <h2>Document Viewer & Editor</h2>
+                        <p>Open a DOCX file to view, edit, and export</p>
+                        <div class="welcome-features">
+                            <div class="feature">
+                                <span class="feature-icon">👁️</span>
+                                <span>View DOCX files</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✏️</span>
+                                <span>Edit content</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">📥</span>
+                                <span>Export as PDF or DOCX</span>
+                            </div>
+                        </div>
+                        <button class="btn-open-file" onclick="document.getElementById('fileInput').click()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Open Document
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Preview Container -->
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <div class="document-page" id="documentPage">
+                        <div class="document-content" id="documentContent" contenteditable="false">
+                            <!-- Document HTML will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Overlay -->
+                <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p id="loadingText">Loading document...</p>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <span id="statusText">Ready</span>
+                <span id="editStatus"></span>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/doc-viewer.js"></script>
+</body>
+
+</html>

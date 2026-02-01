@@ -1,6 +1,3 @@
-"""
-Currency Converter Tool - Convert between currencies and format values.
-"""
 
 from typing import Union
 from graphbit import tool

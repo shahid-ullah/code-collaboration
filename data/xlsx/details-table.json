@@ -1,0 +1,889 @@
+[
+  {
+    "Transaction Type": "A1",
+    "Transaction Description": "Contract Manufacturing",
+    "Details": [
+      {
+        "Contract": "#304_A1_CM_DWES_DWDE_2023",
+        "Transaction_abbrv": "CM",
+        "Entity 1": "DWES",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#305_A1_CM_DWHU_DWDE_2023",
+        "Transaction_abbrv": "CM",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#44_6.100.A1.CM_DWCS_DWDE_2016",
+        "Transaction_abbrv": "CM",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#104_8.100.A1.CM_DWIN_DWDE_2017",
+        "Transaction_abbrv": "CM",
+        "Entity 1": "DWIN",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#79_10.100.A1.CM_DWUS_DWDE_2016",
+        "Transaction_abbrv": "CM",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#66_9.100.A1.CM_DWBR_DWDE_2016",
+        "Transaction_abbrv": "CM",
+        "Entity 1": "DWBR",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "B1",
+    "Transaction Description": "Limited Risk Distribution",
+    "Details": [
+      {
+        "Contract": "#403_B1_LRD_DWDE_DWBE_2022",
+        "Transaction_abbrv": "LRD",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBE",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#91_10.100.B1.LRD_DWUS_DWDE_2016",
+        "Transaction_abbrv": "LRD",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#142_14.100.B1.LRD_DWJP_DWDE_2018",
+        "Transaction_abbrv": "LRD",
+        "Entity 1": "DWJP",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#89_100.9.B1.LRD_DWDE_DWBR_2016",
+        "Transaction_abbrv": "LRD",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#86_100.6.B1.LRD_DWDE_DWCS_2016",
+        "Transaction_abbrv": "LRD",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2016"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "C1",
+    "Transaction Description": "Technology License",
+    "Details": [
+      {
+        "Contract": "#503_C1_TECH_DWDE_DWUS_2021",
+        "Transaction_abbrv": "TECH",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2021"
+      },
+      {
+        "Contract": "#129_100.8.C1.TECH_DWDE_DWIN_2018",
+        "Transaction_abbrv": "TECH",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#209_100.8.C1.TECH.Amend_DWDE_DWIN",
+        "Transaction_abbrv": "209",
+        "Entity 1": "100.8.C1.TECH.Amend",
+        "Entity 2": "DWDE",
+        "Year of Contract": "DWIN"
+      },
+      {
+        "Contract": "#112_100.9.C1.TECH_DWDE_DWBR_2010",
+        "Transaction_abbrv": "TECH",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2010"
+      },
+      {
+        "Contract": "#176_100.9.C1.TECH.Amend_DWDE_DWBR_2017",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#177_100.9.C1.TECH.Amend_DWDE_DWBR_2017",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#263_100.9.C1.TECH_Donnering-DE_Donnering-BR_Side Letter_2022",
+        "Transaction_abbrv": "Donnering",
+        "Entity 1": "Donnering-BR",
+        "Entity 2": "Side Letter",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#135_100.11.C1.TECH_DWDE_DWZA_2018",
+        "Transaction_abbrv": "TECH",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWZA",
+        "Year of Contract": "2018"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "C2",
+    "Transaction Description": "Trademark License",
+    "Details": [
+      {
+        "Contract": "#504_C2_TRADE_DWDE_DWBR_2022",
+        "Transaction_abbrv": "TRADE",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#132_100.10.C2.TRADE_DWDE_DWUS_2018",
+        "Transaction_abbrv": "TRADE",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#175_100.10.C2.TRADE.Amend_DWDE_DWUS_2019",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#128_100.8.C2.TRADE_DWDE_DWIN_2018",
+        "Transaction_abbrv": "TRADE",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#232_100.8.C2.TRADE.Amend_DWDE_DWIN",
+        "Transaction_abbrv": "232",
+        "Entity 1": "100.8.C2.TRADE.Amend",
+        "Entity 2": "DWDE",
+        "Year of Contract": "DWIN"
+      },
+      {
+        "Contract": "#265_100.9.C2.TRADE_DWDE_DWBR_2021",
+        "Transaction_abbrv": "TRADE",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2021"
+      },
+      {
+        "Contract": "#266_100.9.C2.TRADE_Donnering-DE_Donnering-BR_Side Letter_2022",
+        "Transaction_abbrv": "Donnering",
+        "Entity 1": "Donnering-BR",
+        "Entity 2": "Side Letter",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#134_100.11.C2.TRADE_DWDE_DWZA_2018",
+        "Transaction_abbrv": "TRADE",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWZA",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#210_100.11.C2.TRADE.Amend_DWDE_DWZA",
+        "Transaction_abbrv": "210",
+        "Entity 1": "100.11.C2.TRADE.Amend",
+        "Entity 2": "DWDE",
+        "Year of Contract": "DWZA"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D10",
+    "Transaction Description": "IT Services",
+    "Details": [
+      {
+        "Contract": "#602_D10_ITS_DWDE_DWIN_2023",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#121_100.6.D10.ITS_DWDE_DWCS_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#124_100.7.D10.ITS_DWDE_DWCC_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCC",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#121_100.6.D10.ITS_DWDE_DWCS_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#186_100.6.D10.ITS.Amend_DWDE_DWCS_2020",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#127_100.8.D10.ITS_DWDE_DWIN_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#155_100.10.D10.ITS_DWDE_DWUS_2019",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#253_100.10.D10.ITS.Amend_DWDE_DWUS_2021",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2021"
+      },
+      {
+        "Contract": "#119_100.4.D10.ITS_DWDE_DWES_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#274_100.200.D10.ITS_DWDE_SES_2022",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "SES",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#275_100.200.D10.ITS_DWDE_SES_2022",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "SES",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#130_100.9.D10.ITS_DWDE_DWBR_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#262_100.9.D10.ITS_Donnering-DE_Donnering-BR_Side Letter_2022",
+        "Transaction_abbrv": "Donnering",
+        "Entity 1": "Donnering-BR",
+        "Entity 2": "Side Letter",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#120_100.5.D10.ITS_DWDE_DWPT_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWPT",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#233_6.100.D10.ITS_DWCS_DWDE_2019",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#234_6.100.D10.ITS.Amend_DWCS_DWDE_2020",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#200_3.100.D10.ITS_DWHU_DWDE_2020",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#243_3.100.D10.ITS_DWHU_DWDE_2020",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#138_100.14.D10.ITS_DWDE_DWJP_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWJP",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#137_100.13.D10.ITS_DWDE_DWFR_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#139_100.15.D10.ITS_DWDE_DWKR_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWKR",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#136_100.12.D10.ITS_DWDE_DWIT_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIT",
+        "Year of Contract": "2018"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "E1",
+    "Transaction Description": "Cash Pooling",
+    "Details": [
+      {
+        "Contract": "#603_E1_CP_DWFR_DWDE_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWFR",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#316_100.10.E1.CP_DWDE_DWUS_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#314_100.4.E1.CP_DWDE_DWES_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#312_100.3.E1.CP_DWDE_DWHU_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWHU",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#318_100.53.E1.CP_DWDE_DWMX_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMX",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#317_100.57.E1.CP_DWDE_DWMS_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMS",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#313_100.13.E1.CP_DWDE_DWFR_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#316_100.10.E1.CP_DWDE_DWUS_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#317_100.57.E1.CP_DWDE_DWMS_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMS",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#315_100.12.E1.CP_DWDE_DWIT_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIT",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#314_100.4.E1.CP_DWDE_DWES_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#313_100.13.E1.CP_DWDE_DWFR_2023",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#332_100.5.E1.CP_DWDE_DWPT_2024",
+        "Transaction_abbrv": "CP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWPT",
+        "Year of Contract": "2024"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D1",
+    "Transaction Description": "Contract Research & Development",
+    "Details": [
+      {
+        "Contract": "#7_3.100.D1.CT R&D_DWHU_DWDE_2020",
+        "Transaction_abbrv": "CT",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#185_6.100.D1.CT R&D_DWCS_DWDE_2020",
+        "Transaction_abbrv": "CT",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#179_8.100.D1.CT R&D_DWIN_DWDE_2020",
+        "Transaction_abbrv": "CT",
+        "Entity 1": "DWIN",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#211_4.100.D1.CT R&D_DWES_DWDE_2020",
+        "Transaction_abbrv": "CT",
+        "Entity 1": "DWES",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#327_100.200.D1.CT RD_DWDE_SES_2024",
+        "Transaction_abbrv": "CT",
+        "Entity 1": "DWDE",
+        "Entity 2": "SES",
+        "Year of Contract": "2024"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D8",
+    "Transaction Description": "Business Support Services",
+    "Details": [
+      {
+        "Contract": "#117_5.100.D9.BSS_DWPT_DWDE_2018",
+        "Transaction_abbrv": "BSS",
+        "Entity 1": "DWPT",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2018"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "A2",
+    "Transaction Description": "Component Supply",
+    "Details": [
+      {
+        "Contract": "#27_4.100.A1.CM_DWES_DWDE_2016",
+        "Transaction_abbrv": "CM",
+        "Entity 1": "DWES",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#208_4.100.A1.CM.Amend_DWES_DWDE_2017",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWES",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#92_100.10.A2.CS_DWDE_DWUS_2016",
+        "Transaction_abbrv": "CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#87_100.6.A2.CS_DWDE_DWCS_2016",
+        "Transaction_abbrv": "CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#90_100.9.A2.CS_DWDE_DWBR_2016",
+        "Transaction_abbrv": "CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#88_100.8.A2.CS_DWDE_DWIN_2016.",
+        "Transaction_abbrv": "CS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2016."
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D2",
+    "Transaction Description": "Application Engineering Services",
+    "Details": [
+      {
+        "Contract": "#191_100.10.D2.A&ES_DWDE_DWUS_2020",
+        "Transaction_abbrv": "A",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#195_100.8.D2.A&ES_DWDE_DWIN_2020",
+        "Transaction_abbrv": "A",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#337_100.12.D2.A&ES_DWDE_DWIT_2024 (R&D OTP Ferrari)",
+        "Transaction_abbrv": "A",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIT",
+        "Year of Contract": "2024 (R&D OTP Ferrari)"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "E2",
+    "Transaction Description": "Intercompany Loan",
+    "Details": [
+      {
+        "Contract": "#220_6.100.E2.LOANS_DWCS_DWDE_2020",
+        "Transaction_abbrv": "LOANS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#221_6.100.E2.LOANS_DWCS_DWDE_2020",
+        "Transaction_abbrv": "LOANS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#222_6.100.E2.LOANS_DWCS_DWDE_2020",
+        "Transaction_abbrv": "LOANS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#223_6.100.E2.LOANS_DWCS_DWDE_2020",
+        "Transaction_abbrv": "LOANS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#227_6.100.E2.LOANS_DWCS_DWDE_2021",
+        "Transaction_abbrv": "LOANS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2021"
+      },
+      {
+        "Contract": "#267_6.100.E2.LOANS_DWCS_DWDE_2021",
+        "Transaction_abbrv": "LOANS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2021"
+      },
+      {
+        "Contract": "#340_6.100.E2.LOANS_DWCS_DWDE_2024",
+        "Transaction_abbrv": "LOANS",
+        "Entity 1": "DWCS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2024"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D3",
+    "Transaction Description": "Purchasing Services",
+    "Details": [
+      {
+        "Contract": "#106_100.4.D3.PUR_DWDE_DWES_2017",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#105_100.3.D3.PUR_DWDE_DWHU_2017",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWHU",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#166_3.100.D3.PUR_DWHU_DWDE_2020",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#167_3.100.D3.PUR_DWHU_DWDE_2020",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#251_100.10.D3.PUR_DWDE_DWUS_2020",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#107_100.6.D3.PUR_DWDE_DWCS_2017",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWCS",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#108_100.8.D3.PUR_DWDE_DWIN_2017",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#109_100.9.D3.PUR_DWDE_DWBR_2017",
+        "Transaction_abbrv": "PUR",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2017"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "B1",
+    "Transaction Description": "Limited Sales Support",
+    "Details": [
+      {
+        "Contract": "#97_14.100.D7.LSS_DWJP_DWDE_2017",
+        "Transaction_abbrv": "LSS",
+        "Entity 1": "DWJP",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2017"
+      },
+      {
+        "Contract": "#137_100.13.D10.ITS_DWDE_DWFR_2018",
+        "Transaction_abbrv": "ITS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWFR",
+        "Year of Contract": "2018"
+      },
+      {
+        "Contract": "#255_15.100.D7.LSS_SKGR_DWDE_2022",
+        "Transaction_abbrv": "LSS",
+        "Entity 1": "SKGR",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2022"
+      },
+      {
+        "Contract": "#78_10.100.D7.LSS_DWUS_DWDE_2016",
+        "Transaction_abbrv": "LSS",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      },
+      {
+        "Contract": "#78_10.100.D7.LSS_DWUS_DWDE_2016",
+        "Transaction_abbrv": "LSS",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "F1",
+    "Transaction Description": "Reimbursement",
+    "Details": [
+      {
+        "Contract": "#151_100.4.G2.ADP_DWDE_DWES_2019",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWES",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#159_100.53.G2.ADP_DWDE_DWMX_2019",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWMX",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#150_100.3.G2.ADP_DWDE_DWHU_2019",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWHU",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#131_100.10.G2.ADP_DWDE_DWUS_2019",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWUS",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#152_100.5.G2.ADP_DWDE_DWPT_2019",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWPT",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#313_10.100.F1.REIMB_DWUS_DWDE_2023",
+        "Transaction_abbrv": "REIMB",
+        "Entity 1": "DWUS",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2023"
+      },
+      {
+        "Contract": "#158_100.14.G2.ADP_DWDE_DWJP_2019",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWJP",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#154_100.9.G2.ADP_DWDE_DWBR_2019",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWBR",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#169_100.8.G2.ADP_DWDE_DWIN_2020",
+        "Transaction_abbrv": "ADP",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2020"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D8",
+    "Transaction Description": "Logistic Services",
+    "Details": [
+      {
+        "Contract": "#147_3.100.D8.LOG_DWHU_DWDE_2019",
+        "Transaction_abbrv": "LOG",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#160_3.100.D8.LOG.Amend_DWHU_DWDE_2019",
+        "Transaction_abbrv": "Amend",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#24_4.100.D8.LOG_DWES_DWDE_2016",
+        "Transaction_abbrv": "LOG",
+        "Entity 1": "DWES",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    ]
+  },
+  {
+    "Transaction Type": "D6",
+    "Transaction Description": "QM Services",
+    "Details": [
+      {
+        "Contract": "#153_100.8.D6.QMS_DWDE_DWIN_2019",
+        "Transaction_abbrv": "QMS",
+        "Entity 1": "DWDE",
+        "Entity 2": "DWIN",
+        "Year of Contract": "2019"
+      },
+      {
+        "Contract": "#199_3.100.D6.QMS_DWHU_DWDE_2020",
+        "Transaction_abbrv": "QMS",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2020"
+      },
+      {
+        "Contract": "#235_3.100.D6.QMS_DWHU_DWDE_2016",
+        "Transaction_abbrv": "QMS",
+        "Entity 1": "DWHU",
+        "Entity 2": "DWDE",
+        "Year of Contract": "2016"
+      }
+    ]
+  }
+]

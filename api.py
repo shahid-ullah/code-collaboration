@@ -13,6 +13,7 @@ Date: 2026-02-01
 import os
 import shutil
 import tempfile
+import asyncio
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional
@@ -32,13 +33,16 @@ load_dotenv()
 # Import database
 from database import init_db, get_db, create_pipeline_run, update_pipeline_run, get_all_pipeline_runs
 
+# Import BitPulse tracer
+from core.orchestrator import get_tracer, send_traces
+
 # ============================================================================
 # APP CONFIGURATION
 # ============================================================================
 
 app = FastAPI(
     title="Transfer Pricing Documentation API",
-    description="Unified API for Excel → JSON → Content → DOCX pipeline",
+    description="Unified API for Excel -> JSON -> Content -> DOCX pipeline",
     version="1.0.0"
 )
 
@@ -68,6 +72,20 @@ init_db()
 
 # Mount static files
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+
+
+# ============================================================================
+# STARTUP EVENT - Initialize BitPulse Tracer
+# ============================================================================
+
+@app.on_event("startup")
+async def startup_event():
+    """Initialize BitPulse tracer on startup."""
+    try:
+        tracer = await get_tracer()
+        print("BitPulse tracer initialized")
+    except Exception as e:
+        print(f"WARNING: BitPulse tracer initialization failed: {e}")
 
 
 # ============================================================================
@@ -127,6 +145,25 @@ def run_data_pipeline(xlsx_path: str, output_dir: str) -> Dict[str, Any]:
 def run_agent_pipeline(data_dir: str, output_dir: str) -> Dict[str, str]:
     """
     Run the LLM agent content generation pipeline using orchestrated workflows.
+    (Synchronous wrapper for async pipeline)
+    
+    Args:
+        data_dir: Directory containing JSON data files
+        output_dir: Directory to save generated content
+        
+    Returns:
+        Dictionary with paths to generated content files
+    """
+    import asyncio
+    return asyncio.get_event_loop().run_until_complete(
+        run_agent_pipeline_async(data_dir, output_dir)
+    )
+
+
+async def run_agent_pipeline_async(data_dir: str, output_dir: str) -> Dict[str, str]:
+    """
+    Run the LLM agent content generation pipeline using orchestrated workflows.
+    (Async version with BitPulse tracing)
     
     Args:
         data_dir: Directory containing JSON data files
@@ -142,7 +179,7 @@ def run_agent_pipeline(data_dir: str, output_dir: str) -> Dict[str, str]:
     sys.path.insert(0, str(BASE_DIR))
     
     from config.llm_config import get_llm_config
-    from core.orchestrator import PipelineOrchestrator, OrchestratorConfig
+    from core.orchestrator import PipelineOrchestrator, OrchestratorConfig, get_tracer
     from workflows.entity_workflow import EntityWorkflow
     from workflows.management_workflow import ManagementWorkflow
     from workflows.transaction_workflow import TransactionWorkflow
@@ -165,7 +202,7 @@ def run_agent_pipeline(data_dir: str, output_dir: str) -> Dict[str, str]:
     transaction_data = load_transaction_data(data_dir)
     grouped_transactions = group_transactions_by_type(transaction_data)
     
-    # Configure orchestrator
+    # Configure orchestrator with tracer
     orchestrator_config = OrchestratorConfig(
         max_concurrent_workflows=3,
         enable_parallel_execution=True,
@@ -173,7 +210,9 @@ def run_agent_pipeline(data_dir: str, output_dir: str) -> Dict[str, str]:
         timeout_seconds=300
     )
     
-    orchestrator = PipelineOrchestrator(llm_config, orchestrator_config)
+    # Get tracer (async)
+    tracer = await get_tracer()
+    orchestrator = PipelineOrchestrator(llm_config, orchestrator_config, tracer=tracer)
     
     # Create and register workflows
     entity_workflow = EntityWorkflow(timeout_seconds=120)
@@ -191,13 +230,9 @@ def run_agent_pipeline(data_dir: str, output_dir: str) -> Dict[str, str]:
         grouped_transactions=grouped_transactions
     )
     
-    # Execute pipelines
-    pipeline_groups = [
-        ["entity", "management"],
-        ["transactions"]
-    ]
-    
-    result = orchestrator.execute_parallel(pipeline_groups)
+    # Execute pipelines with async support
+    pipeline_order = ["entity", "management", "transactions"]
+    result = await orchestrator.execute_sequential_async(pipeline_order)
     
     if result.is_success:
         outputs = result.outputs
@@ -299,6 +334,14 @@ async def root():
         return f.read()
 
 
+@app.get("/viewer", response_class=HTMLResponse)
+async def document_viewer():
+    """Serve the document viewer interface."""
+    html_path = BASE_DIR / "static" / "doc-viewer.html"
+    with open(html_path, 'r') as f:
+        return f.read()
+
+
 @app.get("/api/status", response_model=StatusResponse)
 async def status():
     """API health check and status."""
@@ -316,7 +359,7 @@ async def status():
 @app.post("/process", response_model=PipelineResponse)
 async def process_complete_pipeline(file: UploadFile = File(...), db: Session = Depends(get_db)):
     """
-    Complete pipeline: Excel → JSON → Content → DOCX
+    Complete pipeline: Excel -> JSON -> Content -> DOCX
     
     Uploads an Excel file and runs the entire pipeline to generate
     the final transfer pricing document.
@@ -337,7 +380,7 @@ async def process_complete_pipeline(file: UploadFile = File(...), db: Session = 
             f.write(content)
         
         print(f"\n{'='*60}")
-        print("🚀 COMPLETE PIPELINE EXECUTION")
+        print("COMPLETE PIPELINE EXECUTION")
         print(f"{'='*60}")
         print(f"Input: {file.filename}")
         
@@ -354,14 +397,21 @@ async def process_complete_pipeline(file: UploadFile = File(...), db: Session = 
         
         # Step 3: Agent Pipeline
         print("\n[3/4] Running Agent Pipeline...")
-        agent_result = run_agent_pipeline(str(DATA_DIR), str(OUTPUT_DIR))
+        agent_result = await run_agent_pipeline_async(str(DATA_DIR), str(OUTPUT_DIR))
+        
+        # Send traces to BitPulse after agent pipeline
+        try:
+            trace_results = await send_traces()
+            print(f"Traces sent: {trace_results['sent']}, Failed: {trace_results['failed']}")
+        except Exception as trace_err:
+            print(f"WARNING: Failed to send traces: {trace_err}")
         
         # Step 4: DOCX Generator
         print("\n[4/4] Running DOCX Generator...")
         docx_path = run_docx_generator()
         
         print(f"\n{'='*60}")
-        print("✅ PIPELINE COMPLETE")
+        print("PIPELINE COMPLETE")
         print(f"{'='*60}")
         
         # Update database with success
@@ -395,7 +445,7 @@ async def process_complete_pipeline(file: UploadFile = File(...), db: Session = 
 @app.post("/extract", response_model=PipelineResponse)
 async def extract_data(file: UploadFile = File(...)):
     """
-    Data extraction only: Excel → JSON
+    Data extraction only: Excel -> JSON
     
     Uploads an Excel file and extracts structured JSON data.
     """
@@ -445,7 +495,14 @@ async def generate_content():
             )
         
         # Run agent pipeline
-        result = run_agent_pipeline(str(DATA_DIR), str(OUTPUT_DIR))
+        result = await run_agent_pipeline_async(str(DATA_DIR), str(OUTPUT_DIR))
+        
+        # Send traces to BitPulse
+        try:
+            trace_results = await send_traces()
+            print(f"Traces sent: {trace_results['sent']}, Failed: {trace_results['failed']}")
+        except Exception as trace_err:
+            print(f"WARNING: Failed to send traces: {trace_err}")
         
         return PipelineResponse(
             success=True,
@@ -523,6 +580,11 @@ class SaveDocumentRequest(BaseModel):
     html_content: str
 
 
+class ConvertToPDFRequest(BaseModel):
+    filename: str
+    html_content: str
+
+
 @app.post("/save-document")
 async def save_document(request: SaveDocumentRequest):
     """
@@ -575,6 +637,73 @@ async def cleanup_files():
         
         return {"message": "Cleanup completed", "success": True}
         
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/convert-to-pdf")
+async def convert_to_pdf(request: ConvertToPDFRequest):
+    """
+    Convert HTML content to PDF.
+    
+    This is a server-side PDF generation option.
+    Requires weasyprint to be installed: pip install weasyprint
+    """
+    try:
+        # Try to use weasyprint for server-side PDF generation
+        try:
+            from weasyprint import HTML, CSS
+            
+            html_template = f"""<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {{
+            size: letter;
+            margin: 0.75in;
+        }}
+        body {{
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #000;
+        }}
+        h1 {{ font-size: 18pt; font-weight: bold; margin: 24px 0 12px 0; }}
+        h2 {{ font-size: 14pt; font-weight: bold; margin: 18px 0 10px 0; }}
+        h3 {{ font-size: 12pt; font-weight: bold; margin: 14px 0 8px 0; }}
+        p {{ margin: 0 0 12px 0; text-align: justify; }}
+        table {{ width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 10pt; }}
+        th, td {{ border: 1px solid #000; padding: 6px 8px; text-align: left; }}
+        th {{ background: #f0f0f0; font-weight: bold; }}
+        ul, ol {{ margin: 12px 0; padding-left: 24px; }}
+        li {{ margin: 4px 0; }}
+    </style>
+</head>
+<body>
+{request.html_content}
+</body>
+</html>"""
+            
+            pdf_filename = request.filename.replace('.docx', '').replace('.html', '') + '.pdf'
+            pdf_path = OUTPUT_DIR / pdf_filename
+            
+            HTML(string=html_template).write_pdf(str(pdf_path))
+            
+            return FileResponse(
+                path=str(pdf_path),
+                filename=pdf_filename,
+                media_type="application/pdf"
+            )
+            
+        except ImportError:
+            # Weasyprint not installed - return info for client-side generation
+            return {
+                "success": False,
+                "message": "Server-side PDF generation not available. Use client-side export.",
+                "use_client_side": True
+            }
+            
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -733,16 +862,16 @@ if __name__ == "__main__":
     import uvicorn
     
     print("\n" + "=" * 60)
-    print("🚀 Transfer Pricing Documentation API")
+    print("Transfer Pricing Documentation API")
     print("=" * 60)
     print(f"Base Directory: {BASE_DIR}")
     print(f"Data Directory: {DATA_DIR}")
     print(f"Output Directory: {OUTPUT_DIR}")
     print("=" * 60)
     print("\nEndpoints:")
-    print("  POST /process          - Complete pipeline (Excel → DOCX)")
-    print("  POST /extract          - Data extraction (Excel → JSON)")
-    print("  POST /generate-content - Agent pipeline (JSON → Content)")
+    print("  POST /process          - Complete pipeline (Excel -> DOCX)")
+    print("  POST /extract          - Data extraction (Excel -> JSON)")
+    print("  POST /generate-content - Agent pipeline (JSON -> Content)")
     print("  POST /generate-docx    - DOCX generation")
     print("  GET  /download/{file}  - Download generated file")
     print("  GET  /files            - List all files")

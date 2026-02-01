@@ -1,14 +1,8 @@
-"""
-Entity Description Workflow - Multi-agent workflow for generating entity descriptions.
 
-Workflow Structure:
-1. Data Extractor Agent - Extracts key entity information
-2. Content Generator Agent - Generates professional prose
-3. Quality Validator Agent - Validates and improves content
-"""
 
 from typing import Dict, Any, Optional
 from graphbit import Workflow, Node, Executor, LlmConfig
+from bitpulse import AutoTracer
 
 from core.pipeline import BasePipeline, PipelineResult, PipelineStatus
 from core.memory import ContextManager
@@ -25,11 +19,12 @@ class EntityWorkflow(BasePipeline):
         super().__init__("Entity Description Workflow")
         self.timeout_seconds = timeout_seconds
     
-    def execute(
+    async def execute(
         self,
         context: Optional[ContextManager] = None,
         llm_config: Optional[LlmConfig] = None,
-        entity_data: Optional[Dict[str, Any]] = None
+        entity_data: Optional[Dict[str, Any]] = None,
+        tracer: Optional[AutoTracer] = None
     ) -> PipelineResult:
         """
         Execute the entity description workflow.
@@ -38,6 +33,7 @@ class EntityWorkflow(BasePipeline):
             context: Shared context manager
             llm_config: LLM configuration
             entity_data: Entity data dictionary (or loaded from context)
+            tracer: BitPulse AutoTracer for tracing LLM calls
         """
         result = self._start_execution()
         
@@ -53,9 +49,16 @@ class EntityWorkflow(BasePipeline):
             # Build the multi-agent workflow
             workflow = self._build_workflow(entity_data)
             
-            # Execute workflow
+            # Execute workflow with tracing
             executor = Executor(llm_config, timeout_seconds=self.timeout_seconds)
-            exec_result = executor.execute(workflow)
+            
+            if tracer:
+                # Use traced executor
+                traced_executor = tracer.wrap_executor(executor, llm_config)
+                exec_result = await traced_executor.execute(workflow)
+            else:
+                # Fallback to sync execution
+                exec_result = executor.execute(workflow)
             
             if exec_result.is_success():
                 outputs = exec_result.get_all_node_outputs()
@@ -73,7 +76,7 @@ class EntityWorkflow(BasePipeline):
                 if context:
                     context.record_agent_output("entity_generator", final_content)
                 
-                print(f"  ✅ Entity description generated for {entity_data.get('Company name', 'Unknown')}")
+                print(f"  [OK] Entity description generated for {entity_data.get('Company name', 'Unknown')}")
             else:
                 result.add_error("Entity workflow execution failed")
                 

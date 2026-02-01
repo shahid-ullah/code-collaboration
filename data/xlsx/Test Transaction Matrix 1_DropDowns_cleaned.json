@@ -1,0 +1,142 @@
+{
+  "raw_data": [
+    {
+      "Please select via drop-down": "Contract Manufacturing",
+      "Will be filled in automatically": "A1",
+      "Please select SEG entity via drop-down": "SGUS",
+      "Will be filled in automatically.1": "United States"
+    },
+    {
+      "Please select via drop-down": "Component Supply",
+      "Will be filled in automatically": "A2",
+      "Please select SEG entity via drop-down": "SGMS",
+      "Will be filled in automatically.1": "Mexico"
+    },
+    {
+      "Please select via drop-down": "Limited Risk Distribution",
+      "Will be filled in automatically": "B1",
+      "Please select SEG entity via drop-down": "SGMV",
+      "Will be filled in automatically.1": "Brazil"
+    },
+    {
+      "Please select via drop-down": "Customer Tooling",
+      "Will be filled in automatically": "B2",
+      "Please select SEG entity via drop-down": "SGMX",
+      "Will be filled in automatically.1": "China"
+    },
+    {
+      "Please select via drop-down": "Technology Licensing",
+      "Will be filled in automatically": "C1",
+      "Please select SEG entity via drop-down": "SGBR",
+      "Will be filled in automatically.1": "India"
+    },
+    {
+      "Please select via drop-down": "Trademark Licensing",
+      "Will be filled in automatically": "C2",
+      "Please select SEG entity via drop-down": "SGCN",
+      "Will be filled in automatically.1": "Japan"
+    },
+    {
+      "Please select via drop-down": "Contract R&D",
+      "Will be filled in automatically": "D1",
+      "Please select SEG entity via drop-down": "SGCN(RDC) ",
+      "Will be filled in automatically.1": "Germany"
+    },
+    {
+      "Please select via drop-down": "Application and Engineering Services",
+      "Will be filled in automatically": "D2",
+      "Please select SEG entity via drop-down": "SGIN",
+      "Will be filled in automatically.1": "South Korea"
+    },
+    {
+      "Please select via drop-down": "Purchasing Services",
+      "Will be filled in automatically": "D3",
+      "Please select SEG entity via drop-down": "SGJP",
+      "Will be filled in automatically.1": "South Africa"
+    },
+    {
+      "Please select via drop-down": "Lead Plant Services",
+      "Will be filled in automatically": "D4",
+      "Please select SEG entity via drop-down": "SGDE",
+      "Will be filled in automatically.1": "Italy"
+    },
+    {
+      "Please select via drop-down": "Maquiladora Services",
+      "Will be filled in automatically": "D5",
+      "Please select SEG entity via drop-down": "SGKR",
+      "Will be filled in automatically.1": "France"
+    },
+    {
+      "Please select via drop-down": "Quality Management Services",
+      "Will be filled in automatically": "D6",
+      "Please select SEG entity via drop-down": "SGZA",
+      "Will be filled in automatically.1": "Spain"
+    },
+    {
+      "Please select via drop-down": "Limited Sales Support Services",
+      "Will be filled in automatically": "D7",
+      "Please select SEG entity via drop-down": "SGIT",
+      "Will be filled in automatically.1": "Portugal"
+    },
+    {
+      "Please select via drop-down": "Logistic Services",
+      "Will be filled in automatically": "D8 ",
+      "Please select SEG entity via drop-down": "SGFR",
+      "Will be filled in automatically.1": "Hungary"
+    },
+    {
+      "Please select via drop-down": "Business Support Services",
+      "Will be filled in automatically": "D9",
+      "Please select SEG entity via drop-down": "SGES",
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "IT Services",
+      "Will be filled in automatically": "D10",
+      "Please select SEG entity via drop-down": "SGPT",
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "Cash Pooling",
+      "Will be filled in automatically": "E1",
+      "Please select SEG entity via drop-down": "SGHU",
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "IC Loans",
+      "Will be filled in automatically": "E2",
+      "Please select SEG entity via drop-down": NaN,
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "Cost Reimbursements",
+      "Will be filled in automatically": "F1",
+      "Please select SEG entity via drop-down": NaN,
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "Copper Cost Allocation",
+      "Will be filled in automatically": "F2",
+      "Please select SEG entity via drop-down": NaN,
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "Tooling Cost Allocation",
+      "Will be filled in automatically": "F3",
+      "Please select SEG entity via drop-down": NaN,
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "Transfer of Fixed Assets",
+      "Will be filled in automatically": "F4",
+      "Please select SEG entity via drop-down": NaN,
+      "Will be filled in automatically.1": NaN
+    },
+    {
+      "Please select via drop-down": "Miscellaneous",
+      "Will be filled in automatically": "G1",
+      "Please select SEG entity via drop-down": NaN,
+      "Will be filled in automatically.1": NaN
+    }
+  ]
+}
