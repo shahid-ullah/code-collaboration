@@ -1,121 +1,465 @@
-# GraphBit Content Generation Pipeline
+# Transfer Pricing Documentation Generator
 
-A transfer pricing documentation generator built with the **GraphBit AI Agent Framework**.
+> **AI-Powered Transfer Pricing Documentation Pipeline**
+
+An intelligent document generation system that transforms Excel-based transfer pricing data into professionally formatted DOCX reports using multi-agent AI orchestration.
+
+![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)
+![GraphBit](https://img.shields.io/badge/GraphBit-0.6.1-purple.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+---
+
+## 📋 Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Features](#features)
+- [Installation](#installation)
+- [Usage](#usage)
+- [API Reference](#api-reference)
+- [Project Structure](#project-structure)
+- [Configuration](#configuration)
+- [Database Schema](#database-schema)
+
+---
 
 ## Overview
 
-This project uses GraphBit's multi-agent workflows to automatically generate professional transfer pricing documentation from structured JSON data files.
+The Transfer Pricing Documentation Generator automates the creation of transfer pricing compliance documents required for multinational enterprises. It processes Excel workbooks containing entity information, management structures, and intercompany transactions, then uses AI agents to generate professional narrative content.
+
+### Key Capabilities
+
+- **Data Extraction**: Parse complex Excel workbooks with multiple sheets
+- **AI Content Generation**: Multi-agent system generates contextual business narratives
+- **Statistical Analysis**: Calculate interquartile ranges for benchmarking
+- **Document Assembly**: Produce Word documents with proper formatting
+- **Web Interface**: User-friendly UI for upload, preview, and download
+
+---
+
+## Architecture
+
+### High-Level System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              CLIENT LAYER                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐         │
+│  │   Web Browser   │    │   REST Client   │    │   CLI Tool      │         │
+│  │   (index.html)  │    │   (curl/axios)  │    │   (main.py)     │         │
+│  └────────┬────────┘    └────────┬────────┘    └────────┬────────┘         │
+└───────────┼──────────────────────┼──────────────────────┼───────────────────┘
+            │                      │                      │
+            ▼                      ▼                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              API LAYER (FastAPI)                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
+│  │ POST        │  │ POST        │  │ POST        │  │ GET         │        │
+│  │ /process    │  │ /extract    │  │ /generate-  │  │ /download/  │        │
+│  │ (full pipe) │  │ (data only) │  │ content     │  │ {filename}  │        │
+│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └─────────────┘        │
+└─────────┼────────────────┼────────────────┼─────────────────────────────────┘
+          │                │                │
+          ▼                ▼                ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           ORCHESTRATION LAYER                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌───────────────────────────────────────────────────────────────────────┐  │
+│  │                    PipelineOrchestrator                               │  │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────────┐   │  │
+│  │  │ Parallel    │  │ Shared      │  │ Workflow Registry           │   │  │
+│  │  │ Executor    │  │ Memory      │  │ - entity_workflow           │   │  │
+│  │  │             │  │ Context     │  │ - management_workflow       │   │  │
+│  │  │             │  │             │  │ - transaction_workflow      │   │  │
+│  │  └─────────────┘  └─────────────┘  └─────────────────────────────┘   │  │
+│  └───────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+          │
+          ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            AGENT LAYER (GraphBit)                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐          │
+│  │ Entity Workflow  │  │ Management       │  │ Transaction      │          │
+│  │                  │  │ Workflow         │  │ Workflow         │          │
+│  │ ┌──────────────┐ │  │ ┌──────────────┐ │  │ ┌──────────────┐ │          │
+│  │ │ Node.agent() │ │  │ │ Node.agent() │ │  │ │ Node.agent() │ │          │
+│  │ │ "Generate    │ │  │ │ "Generate    │ │  │ │ "Generate    │ │          │
+│  │ │  entity desc"│ │  │ │  mgmt report"│ │  │ │  tx summary" │ │          │
+│  │ └──────┬───────┘ │  │ └──────┬───────┘ │  │ └──────┬───────┘ │          │
+│  │        │         │  │        │         │  │        │         │          │
+│  │        ▼         │  │        ▼         │  │        ▼         │          │
+│  │ ┌──────────────┐ │  │ ┌──────────────┐ │  │ ┌──────────────┐ │          │
+│  │ │ @tool        │ │  │ │ @tool        │ │  │ │ @tool        │ │          │
+│  │ │ load_entity  │ │  │ │ load_mgmt    │ │  │ │ load_trans   │ │          │
+│  │ │ save_content │ │  │ │ save_content │ │  │ │ detect_region│ │          │
+│  │ └──────────────┘ │  │ └──────────────┘ │  │ └──────────────┘ │          │
+│  └──────────────────┘  └──────────────────┘  └──────────────────┘          │
+└─────────────────────────────────────────────────────────────────────────────┘
+          │
+          ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              TOOLS LAYER                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
+│  │ json_loader │  │ quantile_   │  │ region_     │  │ content_    │        │
+│  │ .py         │  │ calculator  │  │ detector    │  │ generator   │        │
+│  │             │  │ .py         │  │ .py         │  │ .py         │        │
+│  │ - load_*    │  │ - calculate │  │ - detect_   │  │ - format_   │        │
+│  │ - save_*    │  │   _quantile │  │   region    │  │   content   │        │
+│  │ - group_*   │  │   _stats    │  │             │  │             │        │
+│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘        │
+└─────────────────────────────────────────────────────────────────────────────┘
+          │
+          ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              DATA LAYER                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐             │
+│  │ SQLite Database │  │ JSON Files      │  │ DOCX Template   │             │
+│  │ (pipeline.db)   │  │ (data/xlsx/)    │  │ (data/template/)│             │
+│  │                 │  │                 │  │                 │             │
+│  │ - pipeline_runs │  │ - entity.json   │  │ - template-     │             │
+│  │ - entity_data   │  │ - management    │  │   final.docx    │             │
+│  │ - transactions  │  │   .json         │  │                 │             │
+│  │ - generated_    │  │ - transactions  │  │                 │             │
+│  │   content       │  │   .json         │  │                 │             │
+│  └─────────────────┘  └─────────────────┘  └─────────────────┘             │
+└─────────────────────────────────────────────────────────────────────────────┘
+          │
+          ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            OUTPUT LAYER                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    final-document.docx                               │   │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌───────────┐  │   │
+│  │  │ Cover Page  │  │ Entity      │  │ Transaction │  │ Appendix  │  │   │
+│  │  │             │  │ Description │  │ Analysis    │  │ Tables    │  │   │
+│  │  └─────────────┘  └─────────────┘  └─────────────┘  └───────────┘  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Data Flow Pipeline
+
+```
+Excel Upload → Data Extraction → JSON Files → AI Processing → Content Generation → DOCX Assembly
+     │              │                │              │                │               │
+     ▼              ▼                ▼              ▼                ▼               ▼
+ .xlsx file    data-pipeline.py   data/xlsx/   GraphBit       output/*.json    final-document.docx
+                                              Workflows
+```
+
+### Component Interaction Sequence
+
+```
+┌────────┐    ┌─────────┐    ┌────────────┐    ┌──────────┐    ┌───────────┐
+│ Client │    │   API   │    │Orchestrator│    │ Workflows│    │   Tools   │
+└───┬────┘    └────┬────┘    └─────┬──────┘    └────┬─────┘    └─────┬─────┘
+    │              │               │                │                │
+    │ POST /process│               │                │                │
+    │─────────────>│               │                │                │
+    │              │ run_pipeline()│                │                │
+    │              │──────────────>│                │                │
+    │              │               │ execute_parallel()              │
+    │              │               │───────────────>│                │
+    │              │               │                │ load_data()    │
+    │              │               │                │───────────────>│
+    │              │               │                │<───────────────│
+    │              │               │                │                │
+    │              │               │                │ LLM.generate() │
+    │              │               │                │────────┐       │
+    │              │               │                │<───────┘       │
+    │              │               │                │                │
+    │              │               │                │ save_content() │
+    │              │               │                │───────────────>│
+    │              │               │<───────────────│                │
+    │              │ docx_path     │                │                │
+    │              │<──────────────│                │                │
+    │ {docx_file}  │               │                │                │
+    │<─────────────│               │                │                │
+```
+
+---
 
 ## Features
 
-- **Entity Description Generator**: Creates comprehensive prose from local entity data
-- **Management Reporting Generator**: Produces narrative hierarchy descriptions
-- **Transaction Summary Generator**: Summarizes IC transactions by type
-- **Transaction Type Documentation Generator**: Creates detailed documentation for each transaction type
+### Core Features
+
+| Feature | Description |
+|---------|-------------|
+| **Multi-Sheet Excel Parsing** | Extracts data from Description, Management, IC Transactions sheets |
+| **AI-Powered Content** | Generates professional narratives using Azure OpenAI GPT-4 |
+| **Parallel Processing** | Concurrent workflow execution for faster processing |
+| **Statistical Analysis** | Calculates quartiles and IQR for benchmarking |
+| **Template-Based Output** | Maintains consistent document formatting |
+| **Web Interface** | Drag-and-drop file upload with live preview |
+| **Database Tracking** | SQLite persistence for audit trail |
+
+### AI Agent Capabilities
+
+- **Entity Description Agent**: Generates company overview and business description
+- **Management Report Agent**: Creates organizational structure narratives
+- **Transaction Summary Agent**: Produces transfer pricing transaction analysis
+
+---
+
+## Installation
+
+### Prerequisites
+
+- Python 3.11+
+- Azure OpenAI API access (or OpenAI API)
+
+### Setup
+
+```bash
+# Clone repository
+git clone <repository-url>
+cd hackathon
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure environment
+cp .env.example .env
+# Edit .env with your API keys
+```
+
+### Environment Variables
+
+```env
+# Azure OpenAI Configuration
+AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
+AZURE_OPENAI_API_KEY=your-api-key
+AZURE_OPENAI_DEPLOYMENT=gpt-4o-mini
+AZURE_OPENAI_API_VERSION=2024-02-15-preview
+
+# Or OpenAI Configuration
+OPENAI_API_KEY=your-openai-key
+```
+
+---
+
+## Usage
+
+### Web Interface
+
+```bash
+# Start the server
+python api.py
+
+# Open browser
+open http://localhost:8000
+```
+
+1. Upload Excel file via drag-and-drop
+2. Click "Generate Document"
+3. Preview the generated content
+4. Download the DOCX file
+
+### Command Line
+
+```bash
+# Run full pipeline
+python main.py
+
+# Run individual components
+python data-pipeline.py --input input/data.xlsx
+python docx_generator.py
+```
+
+### API Usage
+
+```bash
+# Full pipeline
+curl -X POST http://localhost:8000/process \
+  -F "file=@input/data.xlsx"
+
+# Download generated document
+curl http://localhost:8000/download/final-document.docx -o output.docx
+```
+
+---
+
+## API Reference
+
+### Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/` | Web interface |
+| `GET` | `/api/status` | Health check |
+| `POST` | `/process` | Complete pipeline |
+| `POST` | `/extract` | Data extraction only |
+| `POST` | `/generate-content` | AI content generation |
+| `POST` | `/generate-docx` | DOCX generation |
+| `GET` | `/download/{filename}` | Download file |
+| `GET` | `/files` | List generated files |
+| `GET` | `/api/pipeline-runs` | List all runs |
+| `GET` | `/api/pipeline-runs/{id}` | Get run details |
+
+### Response Format
+
+```json
+{
+  "success": true,
+  "message": "Pipeline completed successfully",
+  "data": {
+    "pipeline_run_id": 1,
+    "data_pipeline": { ... },
+    "agent_pipeline": { ... }
+  },
+  "files": {
+    "docx": "final-document.docx",
+    "download_url": "/download/final-document.docx"
+  }
+}
+```
+
+---
 
 ## Project Structure
 
 ```
 hackathon/
-├── main.py                    # Main pipeline orchestration
-├── requirements.txt           # Dependencies
-├── agents/                    # GraphBit agent definitions
+├── main.py                    # CLI entry point
+├── api.py                     # FastAPI application
+├── database.py                # SQLAlchemy ORM models
+├── data-pipeline.py           # Excel to JSON extraction
+├── docx_generator.py          # DOCX template processing
+├── requirements.txt           # Python dependencies
+├── .env                       # Environment configuration
+│
+├── config/                    # Configuration modules
 │   ├── __init__.py
-│   ├── entity_agent.py        # Entity description agent
-│   ├── management_agent.py    # Management reporting agent
-│   ├── transaction_summary_agent.py   # Transaction summary agent
-│   └── transaction_content_agent.py   # Transaction content agent
-├── utils/                     # Utility functions
+│   ├── settings.py            # Pydantic settings
+│   └── llm_config.py          # LLM configuration
+│
+├── core/                      # Core orchestration
 │   ├── __init__.py
-│   ├── data_loader.py         # JSON data loading
-│   └── content_saver.py       # Content saving
-├── data/                      # Input data
-│   └── xlsx/
-│       ├── description-local-entity.json
-│       ├── management-reporting.json
-│       └── ic-transaction-volumes.json
-├── output/                    # Generated output (created on run)
-│   ├── description-local-entity-content.json
-│   ├── management-reporting-content.json
-│   ├── ic-transaction-summary.json
-│   └── transaction-types/
-│       ├── a1-contract-manufacturing.json
-│       └── b1-limited-risk-distribution.json
-└── Contract-Manufacturing.json  # Template reference
+│   ├── orchestrator.py        # Pipeline orchestrator
+│   ├── memory.py              # Shared memory context
+│   └── base_pipeline.py       # Base workflow class
+│
+├── workflows/                 # GraphBit workflows
+│   ├── __init__.py
+│   ├── entity_workflow.py     # Entity description workflow
+│   ├── management_workflow.py # Management report workflow
+│   └── transaction_workflow.py# Transaction analysis workflow
+│
+├── tools/                     # Agent tools
+│   ├── __init__.py
+│   ├── json_loader.py         # Data loading utilities
+│   ├── quantile_calculator.py # Statistical calculations
+│   ├── region_detector.py     # Geographic detection
+│   └── content_generator.py   # Content formatting
+│
+├── data/                      # Data directory
+│   ├── template/              # DOCX templates
+│   │   └── template-final.docx
+│   └── xlsx/                  # Extracted JSON files
+│
+├── input/                     # Upload directory
+├── output/                    # Generated files
+│   ├── final-document.docx
+│   └── *.json
+│
+└── static/                    # Web interface
+    ├── index.html
+    ├── app.js
+    └── style.css
 ```
 
-## Installation
+---
 
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Configuration
 
-2. Set up your LLM API key (choose one):
-   ```bash
-   # Option 1: OpenAI
-   export OPENAI_API_KEY="your-api-key"
-   
-   # Option 2: Anthropic
-   export ANTHROPIC_API_KEY="your-api-key"
-   
-   # Option 3: DeepSeek
-   export DEEPSEEK_API_KEY="your-api-key"
-   
-   # Option 4: Ollama (no key needed, must have Ollama running locally)
-   ```
+### LLM Configuration (`config/llm_config.py`)
 
-## Usage
+```python
+from graphbit import LlmConfig
 
-Run the main pipeline:
-
-```bash
-python main.py
+def get_llm_config():
+    return LlmConfig(
+        provider="azure",
+        model="gpt-4o-mini",
+        temperature=0.7,
+        max_tokens=4000
+    )
 ```
 
-The script will:
-1. Load all JSON data files from `data/xlsx/`
-2. Generate content using GraphBit agents
-3. Save output to `output/` directory
+### Orchestrator Configuration
 
-## Output Files
+```python
+from core.orchestrator import OrchestratorConfig
 
-### 1. `description-local-entity-content.json`
-Comprehensive prose description of the local entity.
+config = OrchestratorConfig(
+    max_concurrent_workflows=3,
+    enable_parallel_execution=True,
+    fail_fast=False,
+    timeout_seconds=300
+)
+```
 
-### 2. `management-reporting-content.json`
-Natural language narrative of management hierarchy and reporting relationships.
+---
 
-### 3. `ic-transaction-summary.json`
-Summaries for each transaction type with aggregated statistics.
+## Database Schema
 
-### 4. `transaction-types/*.json`
-Detailed documentation for each transaction type following the Contract-Manufacturing.json template structure:
-- Transaction description
-- R&D activities
-- Production/Distribution planning
-- Logistics
-- Assets used
-- Risk allocation
+### Tables
 
-## LLM Provider Support
+| Table | Description |
+|-------|-------------|
+| `pipeline_runs` | Execution tracking and metadata |
+| `entity_data` | Company information |
+| `management_data` | Personnel records |
+| `transaction_data` | IC transaction details |
+| `generated_content` | AI-generated text |
+| `quantile_stats` | Statistical analysis results |
 
-The pipeline automatically selects an LLM provider based on available API keys:
+### Entity Relationship
 
-| Priority | Provider | Model | Environment Variable |
-|----------|----------|-------|---------------------|
-| 1 | OpenAI | gpt-4o-mini | `OPENAI_API_KEY` |
-| 2 | Anthropic | claude-sonnet-4-20250514 | `ANTHROPIC_API_KEY` |
-| 3 | DeepSeek | deepseek-chat | `DEEPSEEK_API_KEY` |
-| 4 | Ollama | llama3.2 | (none - local) |
+```
+pipeline_runs (1) ──────< (N) entity_data
+              (1) ──────< (N) management_data
+              (1) ──────< (N) transaction_data
+              (1) ──────< (N) generated_content
+              (1) ──────< (N) quantile_stats
+```
 
-## GraphBit Framework
+---
 
-This project uses the [GraphBit](https://graphbit.ai) AI agent framework for:
-- Creating specialized LLM agents (`Node.agent()`)
-- Building multi-agent workflows (`Workflow`)
-- Executing with different LLM providers (`LlmConfig`, `Executor`)
+## Related Documentation
+
+- [Agent Design Documentation](./docs/AGENT_DESIGN.md)
+- [GraphBit Framework Guide](./docs/GRAPHBIT_GUIDE.md)
+
+---
 
 ## License
 
-MIT
+MIT License - see LICENSE file for details.
+
+---
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+---
+
+## Support
+
+For issues and questions, please open a GitHub issue.

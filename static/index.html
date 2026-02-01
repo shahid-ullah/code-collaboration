@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Pricing Documentation Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Mammoth.js for converting DOCX to HTML -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>📊 TP Doc Generator</h2>
+            </div>
+            
+            <!-- Upload Section -->
+            <div class="sidebar-section">
+                <h3>Upload Excel</h3>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm" hidden>
+                    <svg class="upload-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Drop file or click</p>
+                </div>
+                <div id="fileInfo" class="file-info" style="display: none;">
+                    <span id="fileName" class="file-name"></span>
+                    <button class="btn-remove-small" onclick="removeFile()">×</button>
+                </div>
+                <button class="btn-generate" id="generateBtn" onclick="generateDocument()" disabled>
+                    <span id="btnText">Generate Document</span>
+                    <div id="btnSpinner" class="spinner-small" style="display: none;"></div>
+                </button>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="sidebar-section" id="progressSection" style="display: none;">
+                <h3>Progress</h3>
+                <div class="progress-bar-small">
+                    <div id="progressFill" class="progress-fill-small"></div>
+                </div>
+                <p id="progressText" class="progress-text-small">Processing...</p>
+            </div>
+
+            <!-- Document Info -->
+            <div class="sidebar-section" id="docInfoSection" style="display: none;">
+                <h3>Document Generated</h3>
+                <div class="doc-info">
+                    <p id="docFileName" class="doc-file-name">final-document.docx</p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="sidebar-section" id="actionsSection" style="display: none;">
+                <h3>Actions</h3>
+                <div class="action-buttons">
+                    <button class="btn-action btn-download-primary" onclick="downloadDocument()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download DOCX
+                    </button>
+                    <p class="action-hint">Open in Microsoft Word to edit</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar" id="toolbar">
+                <div class="toolbar-group">
+                    <span class="toolbar-title">Document Preview</span>
+                    <span class="toolbar-hint">(For exact formatting, open in Microsoft Word)</span>
+                </div>
+                <div class="toolbar-group">
+                    <button class="toolbar-btn" onclick="zoomOut()" title="Zoom Out">−</button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="toolbar-btn" onclick="zoomIn()" title="Zoom In">+</button>
+                    <div class="toolbar-separator"></div>
+                    <button class="toolbar-btn btn-download-toolbar" onclick="downloadDocument()" title="Download DOCX">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document Viewer -->
+            <div class="document-wrapper" id="documentWrapper">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-content">
+                        <svg class="welcome-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <h2>Welcome to TP Documentation Generator</h2>
+                        <p>Upload an Excel file from the sidebar to generate your transfer pricing document</p>
+                        <div class="welcome-steps">
+                            <div class="step">
+                                <span class="step-num">1</span>
+                                <span>Upload Excel file</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-num">2</span>
+                                <span>Generate document</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-num">3</span>
+                                <span>Preview & Download</span>
+                            </div>
+                            <div class="step">
+                                <span class="step-num">4</span>
+                                <span>Edit in Microsoft Word</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document Preview Container -->
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <div class="document-page" id="documentPage">
+                        <div class="document-content" id="documentContent">
+                            <!-- Document HTML will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Overlay -->
+                <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Loading document preview...</p>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar" id="statusBar">
+                <div class="status-left">
+                    <span id="statusText">Ready</span>
+                </div>
+                <div class="status-right">
+                    <span id="pageInfo"></span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
